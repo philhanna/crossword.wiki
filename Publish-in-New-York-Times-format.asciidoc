@@ -1,6 +1,6 @@
 ## Publish in New York Times format
 
-1. Click menu option "Publish - New York Times format" in `menu.html`
+1. User clicks menu option "Publish - New York Times format" in `menu.html`
 2. Menu option onclick calls `do_publish_nytimes()` in `do_publish.js`
 3. `do_publish_nytimes`
     - Creates the URL for `webapp.publish_nytimes_screen`
