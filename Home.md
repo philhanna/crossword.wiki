@@ -16,5 +16,5 @@
     * Close puzzle
 * Word lookup
 * Publish
-    * New York Times format
+    * [[New York Times format|Publish in New York Times format]]
 * Help
