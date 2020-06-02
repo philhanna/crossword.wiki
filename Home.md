@@ -10,7 +10,7 @@
     * Close grid
 * Puzzle
     * New puzzle
-    * [Open puzzle](Open puzzle)
+    * [[Open puzzle...|Open puzzle]]
     * Save puzzle
     * Save puzzle as
     * Close puzzle
