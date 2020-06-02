@@ -10,3 +10,8 @@
         - Builds the HTML list of puzzle links
         - Fills in the `puzzle-list` element in `puzzle-chooser-dialog.html`
         - Turns on the modal dialog `puzzle-chooser-dialog.html`
+4. In `webapp.open_puzzle_screen`:
+    - Retrieves the selected puzzle name from the query args in `puzzle-chooser-dialog.html`
+    - Loads the `json` version of the puzzle from the file
+    - Stores the puzzle json and the puzzle name in the session
+    - Redirects to `webapp.puzzle_screen`
