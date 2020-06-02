@@ -15,3 +15,6 @@
     - Loads the `json` version of the puzzle from the file
     - Stores the puzzle json and the puzzle name in the session
     - Redirects to `webapp.puzzle_screen`
+5. In `webapp.puzzle_screen`:
+    - Generates the SVG for the puzzle
+    - Renders the `puzzle.html` template
