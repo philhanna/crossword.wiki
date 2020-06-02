@@ -1,6 +1,6 @@
 # Crossword Puzzle Editor
 
-## Menu operations:
+## Menu workflows:
 
 * Grid
     * New grid
