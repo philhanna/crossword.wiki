@@ -1,8 +1,8 @@
 ## Publish in New York Times format
 
-1. Click menu option "Open Puzzle" in `menu.html`
-2. Menu option onclick calls `do_open_puzzle()` in `do_open_puzzle.js`
-3. `do_open_puzzle`
+1. Click menu option "Publish - New York Times format" in `menu.html`
+2. Menu option onclick calls `do_publish_nytimes()` in `do_publish.js`
+3. `do_publish_nytimes`
     - Creates the URL for `webapp.open_puzzle_screen`
     - Calls `puzzle-chooser-ajax.js.`
     - The AJAX call:
