@@ -4,7 +4,7 @@
 
 * Grid
     * [[New grid...|New grid]]
-    * Open grid...
+    * [[Open grid...|Open grid]]
     * Save grid
     * Save grid as...
     * Close grid
