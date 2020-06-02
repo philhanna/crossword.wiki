@@ -1,0 +1,12 @@
+## Open puzzle
+
+1. Click menu option "Open Puzzle" in `menu.html`
+2. Menu option onclick calls `do_open_puzzle()` in `do_open_puzzle.js`
+3. `do_open_puzzle`
+    - Creates the URL for `webapp.open_puzzle_screen`
+    - Calls `puzzle-chooser-ajax.js.`
+    - The AJAX call:
+        - Invokes `webapp.puzzles` to get the list of puzzles
+        - Builds the HTML list of puzzle links
+        - Fills in the `puzzle-list` element in `puzzle-chooser-dialog.html`
+        - Turns on the modal dialog `puzzle-chooser-dialog.html`
