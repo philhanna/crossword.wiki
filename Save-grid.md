@@ -10,3 +10,4 @@ which does the following:
     - Recreates the grid SVG
     - Enables the appropriate menu options
     - Renders template [grid.html](../../crossword/blob/master/templates/grid.html)
+to allow user to add or remove black cells.
