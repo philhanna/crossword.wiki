@@ -9,5 +9,5 @@ which does the following:
     - Saves the puzzle json in the puzzles root directory as _&lt;puzzlename&gt;.json_
     - Recreates the puzzle SVG
     - Enables the appropriate menu options
-    - Renders template [puzzle.html](../../crossword/blob/master/templates/grid.html)
+    - Renders template [puzzle.html](../../crossword/blob/master/templates/puzzle.html)
 to allow user to edit the puzzle.
