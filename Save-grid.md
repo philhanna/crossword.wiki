@@ -9,4 +9,4 @@ which does the following:
     - Saves the grid json in the grids root directory as _&lt;gridname&gt;.json_
     - Recreates the grid SVG
     - Enables the appropriate menu options
-    - Renders template [`grid.html`](../../crossword/blob/master/templates/grid.html
+    - Renders template [`grid.html`](../../crossword/blob/master/templates/grid.html)
