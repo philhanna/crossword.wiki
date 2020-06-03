@@ -1,6 +1,6 @@
 ## Save puzzle
 
-1. User clicks on "Save puzzle" in [menu.html](../../crossword/blob/master/templates/menu.html#L31)
+1. User clicks on "Save puzzle" in [menu.html](../../crossword/blob/master/templates/menu.html#L75)
 2. The menu invokes `/puzzle-save` which is routed to [webapp.grid_save()](../../crossword/blob/master/webapp.py#L121)
 3. `webapp.puzzle_save()` gets the puzzle name from the session and calls
 [webapp.puzzle_common_save()](../../crossword/blob/master/webapp.py#L357),
