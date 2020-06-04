@@ -1,4 +1,4 @@
-## Puzzles
+## Puzzle
 
 A puzzle is an _n x n_ grid of cells, each of which can be either:
 
