@@ -1,17 +1,17 @@
 ### Menu workflows
 * Grid
     * [[New grid...|new grid]]
-    * [[Open grid...|Open grid]]
-    * [[Save grid]]
+    * [[Open grid...|open grid]]
+    * [[Save grid|save grid]]
     * Save grid as...
     * Close grid
 * Puzzle
-    * [[New puzzle...|New puzzle]]
-    * [[Open puzzle...|Open puzzle]]
-    * [[Save puzzle]]
+    * [[New puzzle...|new puzzle]]
+    * [[Open puzzle...|open puzzle]]
+    * [[Save puzzle|save puzzle]]
     * Save puzzle as...
     * Close puzzle
 * Word lookup
 * Publish
-    * [[New York Times format|Publish in New York Times format]]
+    * [[New York Times format|publish in New York Times format]]
 * Help
