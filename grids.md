@@ -49,7 +49,12 @@ from right to left, top to bottom.
 ### Numbered cell object
 
 The [NumberedCell object](../../crossword/blob/master/numbered_cell.py)
-is a data structure containing the following:
+represents the beginning of:
+- An across word
+- A down word
+- Both
+
+It is a simple data structure containing the following:
 - The number of the across or down word (`seq`)
 - The starting row (`r`)
 - The starting column (`c`)
