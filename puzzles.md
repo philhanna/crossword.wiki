@@ -54,10 +54,10 @@ user has explicitly saved.
 The `export_clues` method creates a `.csv` file with the following:
 
 Column headings:
-    - Sequence (the clue number)
-    - Direction ("across" or "down")
-    - Word (the text of the word)
-    - Clue (the clue for the word)
+- Sequence (the clue number)
+- Direction ("across" or "down")
+- Word (the text of the word)
+- Clue (the clue for the word)
     
 then a list of all the across words, then all the down words.
 The first three columns are just to identify the word.
