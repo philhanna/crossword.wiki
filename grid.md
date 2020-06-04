@@ -1,10 +1,10 @@
-## Grids
+## Grid
 
 A **grid** provides information about the size of the puzzle
 and the location of all the black cells, which are
 automatically arranged symmetrically.
 
-The [grid object](../../crossword/blob/master/grid.py) constructor
+The [grid](../../crossword/blob/master/grid.py) object constructor
 requires an odd positive integer, _n_.  There are two methods
 that affect the contents of the grid:
 
@@ -48,8 +48,8 @@ from right to left, top to bottom.
 
 ### Numbered cell object
 
-The [NumberedCell object](../../crossword/blob/master/numbered_cell.py)
-represents the beginning of:
+The [NumberedCell](../../crossword/blob/master/numbered_cell.py)
+object represents the beginning of:
 - An across word
 - A down word
 - Both
