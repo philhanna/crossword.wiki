@@ -15,3 +15,6 @@ cells (see [[Grids|grids]]).
 Following this, the user adds letters
 to the puzzle. At the same time (or at the end),
 clue are entered for the across and down words.
+
+The [puzzle object](../../crossword/blob/master/puzzle.py) constructor
+requires a **grid** object.
