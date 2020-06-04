@@ -17,7 +17,10 @@ to the puzzle. At the same time (or at the end),
 clue are entered for the across and down words.
 
 The [puzzle object](../../crossword/blob/master/puzzle.py) constructor
-requires a **grid** object.
+requires a **grid** object.  The constructor does the following:
+1. Initializes the _n x n_ matrix (`self.cells`) as all empty.
+2. Marks all the black cells
+3. Creates the two sets `self.across_words` and `self.down_words`
 
 ### Load and save
 
