@@ -20,5 +20,5 @@ app = NYTimesOutput(filename, puzzle)
 svg_filename = app.generate_svg()
 html_filename = app.generate_html()
 ```
-    - Flashes messages with the file names
-    - Renders template `main.html`
+- Flashes messages with the file names
+- Renders template `main.html`
