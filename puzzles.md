@@ -18,3 +18,30 @@ clue are entered for the across and down words.
 
 The [puzzle object](../../crossword/blob/master/puzzle.py) constructor
 requires a **grid** object.
+
+### Load and save
+
+Program supports loading from a file and saving to a file.
+This includes `to_json as`.  The file is in `JSON` format.
+The saved version
+needs to include the puzzle and clues. Here is
+what needs to be stored in the file:
+
+- The size of the puzzle (n)
+- The grid (for a quick visual comparison)
+- The black cell coordinates
+- The list of cells that start an across and/or a down word
+- The list of across words and their clues
+- The list of down words and their clues
+
+The `from_json` function operates by creating an empty puzzle
+of the correct dimensions and then "replaying" the operations
+that created the puzzle to begin with.
+
+The `to_json` and `from_json` functions can be explicitly called
+at any time.  This will allow a version control system
+like `git` to keep track of changes to a saved file.
+There could also be an `autosave` feature that saves the
+current version at a configurable frequency.  This "autosave"
+file, however, should not be allowed to overlay files the
+user has explicitly saved.
