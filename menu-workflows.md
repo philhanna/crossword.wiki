@@ -1,6 +1,6 @@
 ### Menu workflows
 * Grid
-    * [[New grid...|New grid]]
+    * [[New grid...|new grid]]
     * [[Open grid...|Open grid]]
     * [[Save grid]]
     * Save grid as...
