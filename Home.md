@@ -15,13 +15,13 @@ Here are the logical objects
     * [[New grid...|new grid]]
     * [[Open grid...|open grid]]
     * [[Save grid|save grid]]
-    * [[Save grid as...|saveas grid]]
+    * [[Save grid as...|grid saveas]]
     * [[Close grid]]
 * Puzzle
     * [[New puzzle...|new puzzle]]
     * [[Open puzzle...|open puzzle]]
     * [[Save puzzle|save puzzle]]
-    * Save puzzle as...
+    * [[Save puzzle as...|puzzle saveas]]
     * Close puzzle
 * Word lookup
 * [[Publish|publish]]
