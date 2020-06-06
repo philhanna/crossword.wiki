@@ -12,6 +12,6 @@
     * Save puzzle as...
     * Close puzzle
 * Word lookup
-* Publish
+* [[Publish|publish]]
     * [[New York Times format|publish in New York Times format]]
 * Help
