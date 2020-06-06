@@ -55,8 +55,8 @@ object represents the beginning of:
 - Both
 
 It is a simple data structure containing the following:
-- The number of the across or down word (`seq`)
-- The starting row (`r`)
-- The starting column (`c`)
-- The length of the across word (`across_length`), which can be zero.
-- The length of the down word (`down_length`), which can be zero.
+- `seq`: The number of the across or down word
+- `r`: The starting row
+- `c`: The starting column
+- `across_length`: The length of the across word, which can be zero.
+- `down_length`: The length of the down word, which can be zero.
