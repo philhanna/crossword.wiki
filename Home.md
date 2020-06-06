@@ -22,7 +22,7 @@ Here are the logical objects
     * [[Open puzzle...|open puzzle]]
     * [[Save puzzle|save puzzle]]
     * [[Save puzzle as...|puzzle saveas]]
-    * Close puzzle
+    * [[Close puzzle]]
 * Word lookup
 * [[Publish|publish]]
     * [[New York Times format|publish in New York Times format]]
