@@ -7,6 +7,7 @@
 which does the following:
     - Creates the Puzzle object from the JSON representation stored in the session as 'puzzle'.
     - Saves the puzzle json in the puzzles root directory as _&lt;puzzlename&gt;.json_
+    - Stores this version of the puzzle json in the session under "puzzle.initial" so that the system can determine later whether the puzzle has been changed.
     - Recreates the puzzle SVG
     - Enables the appropriate menu options
     - Renders template [puzzle.html](../../crossword/blob/master/templates/puzzle.html)
