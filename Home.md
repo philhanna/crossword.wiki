@@ -7,6 +7,7 @@ This application allows the user to create a crossword puzzle.
 Here are the logical objects
 * [[Grids|grid]]
 * [[Puzzles|puzzle]]
+* [[Clues]]
 * [[Wordlist|wordlist]]
 
 ## Menu workflows
