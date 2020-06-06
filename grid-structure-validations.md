@@ -1,6 +1,6 @@
 ### Grid structure validations
 
-(source: [New York Times puzzle submission guidlines](https://www.nytimes.com/puzzles/submissions/crossword))
+<span style="font-size:small;">(source: [New York Times puzzle submission guidelines](https://www.nytimes.com/puzzles/submissions/crossword))</span>
 
 While we encourage new and creative crossword themes, there are a few hard rules when it comes to constructing New York Times crosswords. These include:
 
