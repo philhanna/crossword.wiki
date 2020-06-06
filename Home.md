@@ -16,7 +16,7 @@ Here are the logical objects
     * [[Open grid...|open grid]]
     * [[Save grid|save grid]]
     * [[Save grid as...|saveas grid]]
-    * Close grid
+    * [[Close grid]]
 * Puzzle
     * [[New puzzle...|new puzzle]]
     * [[Open puzzle...|open puzzle]]
