@@ -1,6 +1,6 @@
 ## Save grid as ...
 
-1. User clicks on "Save grid as..." in [menu.html](../../crossword/blob/master/templates/menu.html#L31)
+1. User clicks on "Save grid as..." in [menu.html](../../crossword/blob/master/templates/menu.html#L39)
 2. The menu invokes `/grid-save-as` which is routed to [webapp.grid_save-as()](../../crossword/blob/master/webapp.py#L121)
 3. `webapp.grid_save_as()` changes the grid name in the session and calls
 [webapp.grid_common_save()](../../crossword/blob/master/webapp.py#L357),
