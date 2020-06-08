@@ -13,8 +13,9 @@ grids and makes the modal dialog visible
 In `webapp.open_grid_screen`:
 1. Retrieves the selected grid name from the query args in grid-chooser-dialog.html
 2. Loads the json version of the grid from the file
-3. Stores the grid json and the grid name in the session as 'grid' and 'gridname'
-4. Also stores grid json as 'grid.initial'
+3. Stores the grid json in the session as 'grid'
+4. Stores the grid name in the session as 'gridname'
+4. Stores grid json in the session as 'grid.initial'
 5. Recreates the grid SVG
 6. Enables the appropriate menu options
 7. Renders the `grid.html` page
