@@ -2,13 +2,9 @@
 
 This application allows the user to create a crossword puzzle.
 
-## Conceptual model
+## Table of contents
 
-Here are the logical objects
-* [[Grids|grid]]
-* [[Puzzles|puzzle]]
-* [[Clues]]
-* [[Wordlist|wordlist]]
+* [[Conceptual model]]
 
 ## Menu workflows
 * Grid
