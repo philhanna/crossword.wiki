@@ -30,4 +30,4 @@ Here are the logical objects
 * Word lookup
 * [[Publish|publish]]
     * [[New York Times format|publish in New York Times format]]
-* Help
+* [[Help]]
