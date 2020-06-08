@@ -24,6 +24,8 @@ Here are the logical objects
     * [[Save puzzle|save puzzle]]
     * [[Save puzzle as...|puzzle saveas]]
     * [[Close puzzle]]
+    * [[Save puzzle grid...|puzzle savegrid]]
+    * [[Replace puzzle grid...|puzzle replacegrid]]
 * Word lookup
 * [[Publish|publish]]
     * [[New York Times format|publish in New York Times format]]
