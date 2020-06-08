@@ -9,3 +9,12 @@ as a json array
 6. `grid-chooser-ajax.js` populates the `grid-list` element
 of `grid_chooser_dialog.html` with links to the specified
 grids and makes the modal dialog visible
+In webapp.open_puzzle_screen:
+Retrieves the selected puzzle name from the query args in puzzle-chooser-dialog.html
+Loads the json version of the puzzle from the file
+Stores the puzzle json and the puzzle name in the session as 'puzzle'
+Also stores puzzle json as 'puzzle.initial'
+Redirects to webapp.puzzle_screen
+In webapp.puzzle_screen:
+Generates the SVG for the puzzle
+Renders the puzzle.html template
