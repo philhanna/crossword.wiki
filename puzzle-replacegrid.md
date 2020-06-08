@@ -13,4 +13,16 @@ returns a list of all saved grids.
 4. `grid-chooser-ajax.js` builds a list of the names as links to
 `puzzle_replace_grid_screen()` in webapp.py, with the grid name
 as a parameter in the link.
+5. `puzzle_replace_grid_screen()` does the following:
+    - Gets the grid name the user chose
+    - Loads the JSON for that grid
+    - Gets the current puzzle from the session
+    - Calls `puzzle.replace_grid(grid)`.  If this raises an exception:
+        - A flash message is sent saying the puzzle grid could not be replaced
+        - A flash message is sent with the text of the exception
+        - Redirects back to `puzzle_screen`
+    - Otherwise:
+        - The puzzle's new JSON is stored in the session
+        - A flash message is sent saying the puzzle grid was replaced
+        - Redirects back to `puzzle_screen`
 
