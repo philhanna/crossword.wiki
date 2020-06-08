@@ -13,7 +13,8 @@
 4. In `webapp.open_puzzle_screen`:
     - Retrieves the selected puzzle name from the query args in `puzzle-chooser-dialog.html`
     - Loads the `json` version of the puzzle from the file
-    - Stores the puzzle json and the puzzle name in the session
+    - Stores the puzzle json and the puzzle name in the session as 'puzzle'
+    - Also stores puzzle json as 'puzzle.initial'
     - Redirects to `webapp.puzzle_screen`
 5. In `webapp.puzzle_screen`:
     - Generates the SVG for the puzzle
