@@ -5,6 +5,7 @@
     * [[Open grid...|open grid]]
     * [[Save grid|save grid]]
     * [[Save grid as...|grid saveas]]
+    * [[Show grid statistics|grid showstats]]
     * [[Close grid]]
     * [[Delete grid]]
 * Puzzle
