@@ -1,10 +1,10 @@
 ## Publish in New York Times format
 
 1. User clicks menu option "Publish - New York Times format" in `menu.html`
-2. Menu option onclick calls `do_publish_nytimes()` in `do_publish.js`
+2. Menu option onclick calls `do_publish_nytimes()`
 3. `do_publish_nytimes`
     - Creates the URL for `webapp.publish_nytimes_screen`
-    - Calls `puzzle-chooser-ajax.js.`
+    - Calls `puzzle_chooser_ajax()`
     - The AJAX call:
         - Invokes `webapp.puzzles` to get the list of puzzles
         - Builds the HTML list of puzzle links
