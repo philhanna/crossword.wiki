@@ -25,3 +25,6 @@ It contains:
 
     - The `.json` source for the puzzle
     - A `.txt` file that must be imported into AcrossLite and then saved as a binary `.puz` file.
+
+See [Across text format](https://www.litsoft.com/across/docs/AcrossTextFormat.pdf) for the layout
+of the `.txt` file.
