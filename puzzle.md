@@ -31,6 +31,7 @@ needs to include the puzzle and clues. Here is
 what needs to be stored in the file:
 
 - The size of the puzzle (n)
+- The puzzle title
 - The grid (for a quick visual comparison)
 - The black cell coordinates
 - The list of cells that start an across and/or a down word
@@ -44,11 +45,6 @@ that created the puzzle to begin with.
 The `to_json` and `from_json` functions can be explicitly called
 at any time.  This will allow a version control system
 like `git` to keep track of changes to a saved file.
-
-There could also be an *autosave* feature that saves the
-current version at a configurable frequency.  This "autosave"
-file, however, should not be allowed to overlay files the
-user has explicitly saved.
 
 ### Export and import clues
 
