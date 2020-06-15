@@ -48,7 +48,7 @@ like `git` to keep track of changes to a saved file.
 
 ### Export and import clues
 
-The `export_clues` method creates a `.csv` file with the following:
+`clue_export` is a command-line tool that creates a `.csv` file with the following:
 
 Column headings:
 - Sequence (the clue number)
@@ -60,5 +60,5 @@ then a list of all the across words, then all the down words.
 The first three columns are just to identify the word.
 Only the `clue` column is intended to be updated.
 
-The `import_clues` method reads a `.csv` file and updates
+The corresponding `clue_import` tool reads a `.csv` file and updates
 the puzzle with the updated clue text.  
