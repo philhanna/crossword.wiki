@@ -1,6 +1,6 @@
 # Crossword Puzzle Editor
 
-This application allows the user to create a crossword puzzle.
+This application allows the user to create crossword puzzles.
 
 ## Table of contents
 
