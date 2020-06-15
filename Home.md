@@ -5,7 +5,7 @@ This application allows the user to create crossword puzzles.
 ## Table of contents
 
 * [[Conceptual model]]
-* [[Menu workflows](#menu-workflows)]
+* [Menu workflows](#menu-workflows)
 * [[Screens]]
 
 ## Menu workflows
