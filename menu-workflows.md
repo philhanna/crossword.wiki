@@ -20,4 +20,5 @@
 * Word lookup
 * [[Publish|publish]]
     * [[New York Times format|publish in New York Times format]]
+    * [[Across Lite format|publish in Across Lite format]]
 * [[Help]]
