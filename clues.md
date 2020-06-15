@@ -13,3 +13,21 @@ will not have to be reentered (except for those
 affected by the black cell change).
 
 The clues are saved and loaded with the overall puzzle.
+
+### Export and import clues
+
+[`clue_export`](../../crossword/blob/master/clue_export.py)
+is a command-line tool that creates a `.csv` file with the following:
+
+Column headings:
+- Sequence (the clue number)
+- Direction ("across" or "down")
+- Word (the text of the word)
+- Clue (the clue for the word)
+    
+then a list of all the across words, then all the down words.
+The first three columns are just to identify the word.
+Only the `clue` column is intended to be updated.
+
+The corresponding [`clue_import`](../../crossword/blob/master/clue_import.py) tool reads a `.csv` file and updates
+the puzzle with the updated clue text.  
