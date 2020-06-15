@@ -45,21 +45,3 @@ that created the puzzle to begin with.
 The `to_json` and `from_json` functions can be explicitly called
 at any time.  This will allow a version control system
 like `git` to keep track of changes to a saved file.
-
-### Export and import clues
-
-[`clue_export`](../../crossword/blob/master/clue_export.py)
-is a command-line tool that creates a `.csv` file with the following:
-
-Column headings:
-- Sequence (the clue number)
-- Direction ("across" or "down")
-- Word (the text of the word)
-- Clue (the clue for the word)
-    
-then a list of all the across words, then all the down words.
-The first three columns are just to identify the word.
-Only the `clue` column is intended to be updated.
-
-The corresponding [`clue_import`](../../crossword/blob/master/clue_import.py) tool reads a `.csv` file and updates
-the puzzle with the updated clue text.  
