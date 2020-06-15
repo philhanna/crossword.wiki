@@ -1,5 +1,10 @@
 ## Publish in Across Lite format
 
+This page describes how to publish a completed puzzle in [AcrossLite](https://litsoft.com/)
+format, which is accepted by a number of newspapers, notably the **Wall Street Journal**
+and the **Los Angeles Times**.  AcrossLite is also a convenient tool for viewing and printing
+a puzzle.
+
 1. User clicks menu option "Publish - Across Lite format" in `menu.html`
 2. Menu option onclick calls `do_publish_acrosslite()`
 3. `do_publish_acrosslite`
