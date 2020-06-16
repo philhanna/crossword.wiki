@@ -27,7 +27,6 @@ This application allows the user to create crossword puzzles.
     * [[Save puzzle grid...|puzzle savegrid]]
     * [[Replace puzzle grid...|puzzle replacegrid]]
     * [[Delete puzzle]]
-* Word lookup
 * [[Publish|publish]]
     * [[New York Times format|publish in New York Times format]]
     * [[Across Lite format|publish in Across Lite format]]
