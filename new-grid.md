@@ -1,6 +1,9 @@
 ## New grid
 
 1. User clicks on `New grid...` in the menu
+2. The system prompts for the grid size (an odd positive integer)
+3. The system displays the grid editor screen
+
 2. Menu invokes `do_new_grid()` in
 [do-new-grid.js](../../crossword/blob/master/templates/do-new-grid.js)
 3. `do_new_grid()` opens the modal dialog
