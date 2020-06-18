@@ -10,4 +10,4 @@ as a JSON array
 6. `grid-chooser-ajax.js` populates the `grid-list` element
 of `grid_chooser_dialog.html` with links to the specified
 grids and makes the modal dialog visible
-![New puzzle swimlane diagram](images/swimlane-new-puzzle.svg)
+![New puzzle swimlane diagram](images/swimlane-puzzle-new.svg)
