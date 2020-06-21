@@ -18,7 +18,7 @@ This application allows the user to create crossword puzzles.
     * [[Show grid statistics|grid showstats]]
     * [[Close grid]]
     * [[Delete grid]]
-* Puzzle
+* [[Puzzle]]
     * [[New puzzle...|new puzzle]]
     * [[Open puzzle...|open puzzle]]
     * [[Save puzzle|save puzzle]]
