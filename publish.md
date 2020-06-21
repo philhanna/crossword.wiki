@@ -10,6 +10,7 @@ The user can export a crossword file in various formats, such as:
 - [The Crosswords Club](https://static1.squarespace.com/static/5aa002b2e74940b9706275c2/t/5ac505690e2e7272acf67e9e/1522861421767/XWC+Submission+Guidelines.pdf)
 - [Puzzle Society](https://www.cruciverb.com/index.php?action=ezportal;sa=page;p=74)
 - [Games Magazine](https://www.cruciverb.com/index.php?action=ezportal;sa=page;p=13)
+- [Simon & Schuster](https://www.cruciverb.com/index.php?action=ezportal;sa=page;p=17)
 - etc.
 
 The export format and logic should be "pluggable"
