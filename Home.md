@@ -10,7 +10,7 @@ This application allows the user to create crossword puzzles.
 
 ## Menu workflows
 
-* Grid
+* [[Grid]]
     * [[New grid...|new grid]]
     * [[Open grid...|open grid]]
     * [[Save grid|save grid]]
