@@ -2,20 +2,20 @@
 
 ### Template hierarchy
 
-#### base
+#### base.html
 The base template is `base.html`, which has
 - The application heading
 - The menu bar
 - The **body** block
 - The footer with messages
 
-#### main
+#### main.html
 The main template is `main.html`, which extends `base.html` and has
 - A **heading** block
 - A **LHS** block for the left side of the screen
 - A **RHS** block for the right side of the screen
 
-#### puzzle
+#### puzzle.html
 `puzzle.html` is the main screen for puzzles.  It extends `main.html`,
 using its **heading** block for
 - The puzzle heading
@@ -26,3 +26,4 @@ These two lists are themselves rendered with a Jinja
 macro to avoid duplicate code and to ensure consistency
 in future changes.
 
+#### puzzle-choose.html
