@@ -34,3 +34,7 @@ in future changes.
 `puzzle-choose.html` displays a list of puzzles to select for
 preview or open.  It extends `main.html`, using its **LHS** block for
 the list.
+
+### word-edit.html
+`word-edit.html` is the top-level template for the word editing functions.
+It extends `main.html`, using its **RHS** block for the word editor.
