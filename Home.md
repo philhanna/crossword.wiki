@@ -1,5 +1,7 @@
 # Crossword Composer
 
+![Crossword Composer](mozart-crossword.png)
+
 A web-based application for creating and editing American-style crossword puzzles.
 Single-user, self-hosted, runs entirely in a browser against a local Python HTTP server.
 
