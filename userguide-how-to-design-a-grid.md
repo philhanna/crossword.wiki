@@ -19,6 +19,10 @@ useful information about the grid:
   - Every cell is part of both an across word and a down word
   - Overall interlock: you can reach any white cell from any other white cell.  No "islands" of white cells surrounded by black ones.
   - No duplicate words
+- The grid size (n x n)
+- The number of words
+- The number of black cells
+- A table of all the across and down words, organized by length
 
 ![stats tab](images/GridStats.png)
 
