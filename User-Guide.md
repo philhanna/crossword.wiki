@@ -13,7 +13,7 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 
 ## Contents
 
-- [[How to create a new puzzle|userguide/how-to-create-a-new-puzzle]]
+- [[How to create a new puzzle|userguide/how-to-create-a-new-puzzle.md]]
 - [How to design a grid](#how-to-design-a-grid)
 - [How to fill answers](#how-to-fill-answers)
 - [How to write clues](#how-to-write-clues)
