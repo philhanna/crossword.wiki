@@ -28,18 +28,6 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to check puzzle validity](#how-to-check-puzzle-validity)
 - [Understanding working copies](#understanding-working-copies)
 
----
-
-## How to write clues
-
-Click the **edit** link next to any clue in the clue list, or select a word in the grid and click **Edit word** in the action bar. The word editor opens in the **Word** tab.
-
-Type the clue in the **Clue** field. Click **Apply** to save it. The clue list on the right updates immediately.
-
-If the answer is fully filled, click **Definitions** to look up dictionary definitions for the word — useful for verifying a word and getting clue ideas.
-
----
-
 ## How to use the word editor
 
 The word editor opens in the **Word** sidebar tab. While it is open, keyboard input goes to the editor fields rather than directly into the grid.
