@@ -15,6 +15,7 @@ Crossword Composer lets you build a crossword puzzle from scratch in a browser:
 4. **Export** — download the finished puzzle as an Across Lite `.txt`, Crossword Compiler XML, NYT submission PDF, or a solver PDF.
 
 All edits are auto-saved to a working copy so you never lose work mid-session. The **Save** command promotes the working copy to your named puzzle.
+
 ---
 
 ## Documentation map
