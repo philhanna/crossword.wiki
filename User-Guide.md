@@ -62,7 +62,7 @@ When you are happy with the grid, switch back to Puzzle mode to start filling an
 
 In Puzzle mode, click a cell to select the across word through it. Double-click to select the down word instead. The selected word is highlighted in light blue.
 
-![puzzle editor](PuzzleEditor.png)
+![puzzle editor](images/PuzzleEditor.png)
 
 With a word selected, type directly:
 
@@ -85,7 +85,7 @@ If you are stuck on a word, open the word editor (see below) and click **Suggest
 ### Using fill order
 
 Click **Fill order** in the action bar to see which slots are hardest to fill. Slots are ranked by the number of valid candidates — a slot with very few candidates is the one most likely to box you in later. Click any row to jump directly to the word editor for that slot.
-![fill order](FillOrder.png)
+![fill order](images/FillOrder.png)
 ---
 
 ## How to write clues
