@@ -1,4 +1,17 @@
 # Running the Server
+---
+
+## Running the server
+
+```bash
+source venv/bin/activate
+python -m crossword.http_server
+```
+
+Then open **http://localhost:5000** (or whatever `host`/`port` you configured).
+
+Full setup instructions: [[Installation]]
+
 
 Linux/macOS:
 

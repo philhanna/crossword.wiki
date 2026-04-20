@@ -12,6 +12,7 @@ Single-user, self-hosted, runs entirely in a browser against a local Python HTTP
 | **User Guide** | [[User-Guide]] |
 | **Installation & Setup** | [[Installation]] |
 | **Configuration reference** | [[Configuration]] |
+| **Running the server** | [[Running-the-Server]] |
 | **Export formats** | [[Export-Formats]] |
 | **Developer guide** | [[Developer-Guide]] |
 | **REST API reference** | [[API-Reference]] |
@@ -47,19 +48,6 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 | **Word list** | SQLite dictionary database; queried for suggestions and definitions |
 
 The backend follows a **Hexagonal (Ports & Adapters)** design. Domain objects never touch the database directly; adapters implement the persistence ports.
-
----
-
-## Running the server
-
-```bash
-source venv/bin/activate
-python -m crossword.http_server
-```
-
-Then open **http://localhost:5000** (or whatever `host`/`port` you configured).
-
-Full setup instructions: [[Installation]]
 
 ---
 
