@@ -24,7 +24,7 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 
 ### For users
 - [[User-Guide]] — how to create, edit, and export puzzles
-- [[Export-Formats]] — what each export format is for and how to use it
+- [[Installation]] - how to install the application
 - [[Configuration]] — `config.yaml` reference
 
 ### For developers
