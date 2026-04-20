@@ -12,7 +12,13 @@ Switch to Grid mode using the mode-toggle buttons in the action bar or **Puzzle 
 
 **Undo / Redo** — step through cell changes with the Undo and Redo buttons. They are disabled when there is nothing to undo or redo.
 
-The right-hand side of the screen has a Grid tab (shown above) and a Stats tab.  The Stats tab
+The right-hand side of the screen has a Grid tab (shown above) and a Stats tab.  The Stats tab contains much
+useful information about the grid:
+- Whether it is valid according to the rules:
+  - No words shorter than three letters
+  - Every cell is part of both an across word and a down word
+  - Overall interlock: you can reach any white cell from any other white cell.  No "islands" of white cells surrounded by black ones.
+  - No duplicate words
 
 ![stats tab](images/GridStats.png)
 
