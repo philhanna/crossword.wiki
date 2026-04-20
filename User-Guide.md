@@ -61,6 +61,8 @@ When you are happy with the grid, switch back to Puzzle mode to start filling an
 
 In Puzzle mode, click a cell to select the across word through it. Double-click to select the down word instead. The selected word is highlighted in light blue.
 
+![puzzle editor](Puzzle-Editor.png)
+
 With a word selected, type directly:
 
 | Key | Action |
