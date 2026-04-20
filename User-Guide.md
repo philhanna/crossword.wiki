@@ -10,6 +10,25 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 
 ---
 
+## Contents
+
+- [How to create a new puzzle](#how-to-create-a-new-puzzle)
+- [How to design a grid](#how-to-design-a-grid)
+- [How to fill answers](#how-to-fill-answers)
+- [How to write clues](#how-to-write-clues)
+- [How to use the word editor](#how-to-use-the-word-editor)
+- [How to save](#how-to-save)
+- [How to open an existing puzzle](#how-to-open-an-existing-puzzle)
+- [How to close a puzzle](#how-to-close-a-puzzle)
+- [How to delete a puzzle](#how-to-delete-a-puzzle)
+- [How to set the puzzle title](#how-to-set-the-puzzle-title)
+- [How to export a puzzle](#how-to-export-a-puzzle)
+- [How to import an Across Lite puzzle](#how-to-import-an-across-lite-puzzle)
+- [How to check puzzle validity](#how-to-check-puzzle-validity)
+- [Understanding working copies](#understanding-working-copies)
+
+---
+
 ## How to create a new puzzle
 
 1. Choose **Puzzle > New puzzle…**
