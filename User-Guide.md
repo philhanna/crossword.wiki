@@ -13,7 +13,7 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 
 ## Contents
 
-- [How to create a new puzzle](#how-to-create-a-new-puzzle)
+- [How to create a new puzzle](userguide/how-to-create-a-new-puzzle)
 - [How to design a grid](#how-to-design-a-grid)
 - [How to fill answers](#how-to-fill-answers)
 - [How to write clues](#how-to-write-clues)
@@ -27,18 +27,6 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to import an Across Lite puzzle](#how-to-import-an-across-lite-puzzle)
 - [How to check puzzle validity](#how-to-check-puzzle-validity)
 - [Understanding working copies](#understanding-working-copies)
-
----
-
-## How to create a new puzzle
-
-1. Choose **Puzzle > New puzzle…**
-2. A preview chooser shows your saved grids. Click one to select it.
-3. Enter a name when prompted, or leave it blank to name it later.
-
-The editor opens in Puzzle mode. If you want to adjust the grid layout first, switch to Grid mode (see below).
-
-> If you have no saved grids yet, create a puzzle with any grid, switch to Grid mode, and design the grid before filling answers.
 
 ---
 
