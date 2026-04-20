@@ -33,4 +33,3 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [[Frontend-Internals]] — `AppState`, SVG rendering, view machine, keyboard handling
 - [[Contact-Points]] — how each frontend action maps to API calls
 - [[Database-Schema]] — table layout, working-copy pattern, indexes
-- [Changelog](https://github.com/philhanna/crossword/blob/main/CHANGELOG.
