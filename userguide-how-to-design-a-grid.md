@@ -2,7 +2,7 @@
 
 Switch to Grid mode using the mode-toggle buttons in the action bar or **Puzzle > Switch to Grid mode**.
 
-![new puzzle dialog](images/NewPuzzle.jpg)
+![new puzzle dialog](images/NewPuzzle.png)
 
 **Toggle cells** — click any white cell to make it black; click a black cell to make it white. Sequence numbers update automatically.
 
