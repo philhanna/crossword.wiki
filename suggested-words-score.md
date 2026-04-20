@@ -7,8 +7,9 @@ word and counting how many dictionary matches would still work if that
 suggested letter were placed at the intersection. The candidate’s final
 score is the sum of those per-crossing counts, so higher scores mean
 “this fill leaves more possible options open for the crossing entries.”
-See `word_use_cases.py:161` and the `letter_freq` buildup in line 126
-
+See 
+[`crossword/use_cases/word_use_cases.py` line 161(https://github.com/philhanna/crossword/blob/main/crossword/use_cases/word_use_cases.py#L161)
+ and the `letter_freq` buildup in line 126
 So if a 2-letter suggestion is `ER`, and:
 - at position 1 the crossing word could take `E` in 10 matching dictionary words
 - at position 2 the crossing word could take `R` in 8 matching dictionary words
