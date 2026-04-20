@@ -5,24 +5,6 @@ Single-user, self-hosted, runs entirely in a browser against a local Python HTTP
 
 ---
 
-## Quick links
-
-| | |
-|---|---|
-| **User Guide** | [[User-Guide]] |
-| **Installation & Setup** | [[Installation]] |
-| **Configuration reference** | [[Configuration]] |
-| **Running the server** | [[Running-the-Server]] |
-| **Export formats** | [[Export-Formats]] |
-| **Developer guide** | [[Developer-Guide]] |
-| **REST API reference** | [[API-Reference]] |
-| **Frontend internals** | [[Frontend-Internals]] |
-| **Frontend–server contact points** | [[Contact-Points]] |
-| **Database schema** | [[Database-Schema]] |
-| **Changelog** | [Changelog](https://github.com/philhanna/crossword/blob/main/CHANGELOG.md) |
-
----
-
 ## What it does
 
 Crossword Composer lets you build a crossword puzzle from scratch in a browser:
@@ -33,22 +15,6 @@ Crossword Composer lets you build a crossword puzzle from scratch in a browser:
 4. **Export** — download the finished puzzle as an Across Lite `.txt`, Crossword Compiler XML, NYT submission PDF, or a solver PDF.
 
 All edits are auto-saved to a working copy so you never lose work mid-session. The **Save** command promotes the working copy to your named puzzle.
-
----
-
-## Architecture at a glance
-
-| Layer | What it is |
-|---|---|
-| **Frontend** | Plain-JS single-page app (`index.html` + `app.js`); no framework |
-| **HTTP server** | Python `BaseHTTPRequestHandler` with a regex router; no Flask |
-| **Use cases** | `PuzzleUseCases`, `WordUseCases`, `ExportUseCases` — pure Python |
-| **Domain** | `Grid`, `Puzzle`, `Word` — no framework dependencies |
-| **Persistence** | PostgreSQL (preferred) or SQLite; swapped via config |
-| **Word list** | SQLite dictionary database; queried for suggestions and definitions |
-
-The backend follows a **Hexagonal (Ports & Adapters)** design. Domain objects never touch the database directly; adapters implement the persistence ports.
-
 ---
 
 ## Documentation map
@@ -64,3 +30,4 @@ The backend follows a **Hexagonal (Ports & Adapters)** design. Domain objects ne
 - [[Frontend-Internals]] — `AppState`, SVG rendering, view machine, keyboard handling
 - [[Contact-Points]] — how each frontend action maps to API calls
 - [[Database-Schema]] — table layout, working-copy pattern, indexes
+- [Changelog](https://github.com/philhanna/crossword/blob/main/CHANGELOG.
