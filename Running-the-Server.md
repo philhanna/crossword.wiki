@@ -1,14 +1,5 @@
-# Running the Server
----
-
 ## Running the server
 
-```bash
-source venv/bin/activate
-python -m crossword.http_server
-```
-
-Then open **http://localhost:5000** (or whatever `host`/`port` you configured).
 
 Full setup instructions: [[Installation]]
 
@@ -40,4 +31,5 @@ On Linux/macOS you can also use the provided helper script:
 ./run_server
 ```
 
+Then open **http://localhost:5000** (or whatever `host`/`port` you configured).
 This starts the HTTP server on the host and port specified in `config.yaml`. Stop it at any time with `Ctrl-C`.
