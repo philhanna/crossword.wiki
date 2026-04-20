@@ -18,7 +18,7 @@ Single-user, self-hosted, runs entirely in a browser against a local Python HTTP
 | **Frontend internals** | [[Frontend-Internals]] |
 | **Frontend–server contact points** | [[Contact-Points]] |
 | **Database schema** | [[Database-Schema]] |
-| **Changelog** | [[Changelog]] |
+| **Changelog** | [Changelog](https://github.com/philhanna/crossword/blob/main/CHANGELOG.md) |
 
 ---
 
