@@ -12,5 +12,10 @@ Switch to Grid mode using the mode-toggle buttons in the action bar or **Puzzle 
 
 **Undo / Redo** — step through cell changes with the Undo and Redo buttons. They are disabled when there is nothing to undo or redo.
 
+The right-hand side of the screen has a Grid tab (shown above) and a Stats tab.  The Stats tab
+
+![stats tab](images/GridStats.png)
+
+
 When you are happy with the grid, switch back to Puzzle mode to start filling answers.
 
