@@ -1,4 +1,3 @@
-
 ## How to create a new puzzle
 
 1. Choose **Puzzle > New puzzle…**
