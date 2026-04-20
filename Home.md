@@ -24,8 +24,9 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 
 ### For users
 - [[User-Guide]] — how to create, edit, and export puzzles
-- [[Installation]] - how to install the application
+- [[Installation]] — how to install the application
 - [[Configuration]] — `config.yaml` reference
+- [[Running-the-Server]] — how to start the application server
 
 ### For developers
 - [[Developer-Guide]] — architecture, local setup, running tests, tools
