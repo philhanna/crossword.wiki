@@ -1,4 +1,4 @@
-## How to on an existing puzzle
+## How to work on an existing puzzle
 
 1. Choose **Puzzle > Open puzzle…**
 2. You are show a list of puzzles to choose from.  The list
