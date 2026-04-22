@@ -16,7 +16,7 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to create a new puzzle](userguide-how-to-create-a-new-puzzle)
 - [How to work on an existing puzzle](userguide-how-to-work-on-an-existing-puzzle)
 - [How to design a grid](userguide-how-to-design-a-grid)
-- [How to use the word editor](#how-to-use-the-word-editor)
+- [How to use the word editor](userguide-how-to-use-the-word-editor)
 - [How to fill answers](userguide-how-to-fill-answers)
 - [How to write clues](userguide-how-to-write-clues)
 - [How to save](#how-to-save)
@@ -28,18 +28,6 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to import an Across Lite puzzle](#how-to-import-an-across-lite-puzzle)
 - [How to check puzzle validity](#how-to-check-puzzle-validity)
 - [Understanding working copies](#understanding-working-copies)
-
-## How to use the word editor
-
-The word editor opens in the **Word** sidebar tab. While it is open, keyboard input goes to the editor fields rather than directly into the grid.
-
-- **Answer** — edit the answer directly, or use Suggest to pick a word. Dots represent blank cells.
-- **Clue** — free-text entry for the clue.
-- **Suggest / Constrained** — fetch ranked word candidates for the current pattern. Click a word in the list to fill the answer field.
-- **Constraints** — opens a popup showing each crossing position: its letter, the crossing word, and the number of words that still fit. Useful when the suggestion list is unexpectedly short.
-- **Definitions** — opens a popup with dictionary definitions for the current answer (only enabled when the answer has no blanks).
-- **Apply** — saves the answer and clue and closes the editor.
-- **Cancel** (or × or Escape) — discards changes and returns to direct keyboard entry.
 
 ---
 
