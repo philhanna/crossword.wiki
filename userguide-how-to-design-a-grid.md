@@ -23,7 +23,7 @@ useful information about the grid:
   - No words shorter than three letters
   - Every cell is part of both an across word and a down word
   - Overall interlock: you can reach any white cell from any other white cell.  No "islands" of white cells surrounded by black ones.
-  - No duplicate words
+  - No duplicate words (applicable only in Puzzle mode)
 - The grid size (n x n)
 - The number of words
 - The number of black cells
