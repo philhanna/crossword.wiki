@@ -18,7 +18,3 @@ The chatbot will respond with something like this:
 ![clues for change](images/CluesForChange.png)
 
 You don't have to enter the prompt every time; the chatbot will remember it if you continue with the same chat.
-
-## Looking up definitions
-
-If the answer is fully filled, click **Definitions** to look up dictionary definitions for the word — useful for verifying a word and getting clue ideas.
