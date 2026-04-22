@@ -15,7 +15,6 @@ If you are stuck for an idea, you can use an AI chatbot, like ChatGPT.  Give it 
 > witty, concise, and modeled after the voice of the NYT crossword.
 
 The chatbot will respond with something like this:
-
 ![clues for change](images/CluesForChange.png)
 
 You don't have to enter the prompt every time; the chatbot will remember it if you continue with the same chat.
