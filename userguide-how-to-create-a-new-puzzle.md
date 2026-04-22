@@ -5,6 +5,6 @@
 
 ![new puzzle prompt](images/NewPuzzle.png)
 
-The editor opens in Grid mode.
+The editor opens in Grid mode:
 
 ![grid mode](images/GridEditor.png)
