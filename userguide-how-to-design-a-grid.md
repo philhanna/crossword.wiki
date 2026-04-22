@@ -11,7 +11,7 @@ In particular, you are able to:
 
 **Rotate** — click **Rotate** in the action bar to rotate the entire black-cell pattern 90° clockwise. Useful for exploring symmetric variations.
 
-**Generate** — click **Generate** to fill in a random legal symmetric pattern. Only available for grids with an odd size of 9 or larger.
+**Generate** — click **Generate** to fill in a random legal symmetric pattern.
 
 **Undo / Redo** — step through cell changes with the Undo and Redo buttons. They are disabled when there is nothing to undo or redo.
 
