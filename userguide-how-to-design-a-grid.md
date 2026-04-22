@@ -15,6 +15,8 @@ In particular, you are able to:
 
 **Undo / Redo** — step through cell changes with the Undo and Redo buttons. They are disabled when there is nothing to undo or redo.
 
+## Grid statistics
+
 The right-hand side of the screen has a Grid tab (shown above) and a Stats tab.  The Stats tab contains much
 useful information about the grid:
 - Whether it is valid according to the rules:
