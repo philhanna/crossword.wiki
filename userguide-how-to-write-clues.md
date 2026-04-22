@@ -16,21 +16,21 @@ If you are stuck for an idea, you can use an AI chatbot, like ChatGPT.  Give it 
 
 The chatbot will respond with something like this:
 
-COINAGE
-
-``Here are several NYT-style clue options for COINAGE:``
-
-``Terse & tricky: Mint output``
-``Misdirect: What a startup might seek?``
-``Punny: Change maker?``
-``Deadpan: Creation of new words or money``
-``Literary angle: Neologism, e.g.``
-``Straightforward: Currency production``
-
-``Recommended favorite: Change maker?``
-``This earns its question mark with a clean, satisfying``
-``double meaning (literal minting vs. figurative creation),``
-``making it ideal for a midweek puzzle—playful without being opaque.``
+> COINAGE
+>
+>``Here are several NYT-style clue options for COINAGE:``
+>
+> ``Terse & tricky: Mint output``
+> ``Misdirect: What a startup might seek?``
+> ``Punny: Change maker?``
+> ``Deadpan: Creation of new words or money``
+> ``Literary angle: Neologism, e.g.``
+> ``Straightforward: Currency production``
+>
+> ``Recommended favorite: Change maker?``
+> ``This earns its question mark with a clean, satisfying``
+> ``double meaning (literal minting vs. figurative creation),``
+> ``making it ideal for a midweek puzzle—playful without being opaque.``
 
 
 If the answer is fully filled, click **Definitions** to look up dictionary definitions for the word — useful for verifying a word and getting clue ideas.
