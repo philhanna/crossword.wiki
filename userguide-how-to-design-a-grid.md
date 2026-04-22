@@ -4,6 +4,9 @@ Switch to Grid mode using the mode-toggle buttons in the action bar or **Puzzle 
 
 ![grid editor](images/GridEditor.png)
 
+In Grid mode, you are not adding words to a puzzle you are building, but rather setting up the structure of the puzzle grid.
+In particular, you are able to:
+
 **Toggle cells** — click any white cell to make it black; click a black cell to make it white. Sequence numbers update automatically.
 
 **Rotate** — click **Rotate** in the action bar to rotate the entire black-cell pattern 90° clockwise. Useful for exploring symmetric variations.
