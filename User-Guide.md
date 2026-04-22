@@ -14,6 +14,7 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 ## Contents
 
 - [How to create a new puzzle](userguide-how-to-create-a-new-puzzle)
+- [How to work on an existing puzzle](userguide-how-to-work-on-an-existing-puzzle)
 - [How to design a grid](userguide-how-to-design-a-grid)
 - [How to fill answers](userguide-how-to-fill-answers)
 - [How to write clues](userguide-how-to-write-clues)
