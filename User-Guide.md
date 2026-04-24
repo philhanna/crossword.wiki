@@ -16,24 +16,21 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 
 - [How to create a new puzzle](userguide-how-to-create-a-new-puzzle)
 - [How to work on an existing puzzle](userguide-how-to-work-on-an-existing-puzzle)
+- [How to open an existing puzzle](userguide-how-to-open-an-existing-puzzle)
 - [How to design a grid](userguide-how-to-design-a-grid)
 - [How to use the word editor](userguide-how-to-use-the-word-editor)
 - [How to fill answers](userguide-how-to-fill-answers)
 - [How to write clues](userguide-how-to-write-clues)
+- [How to set the puzzle title](userguide-how-to-set-the-puzzle-title)
 - [How to save](userguide-how-to-save)
-- [How to open an existing puzzle](userguide-how-to-open-an-existing-puzzle)
 - [How to close a puzzle](userguide-how-to-close-a-puzzle)
 - [How to delete a puzzle](userguide-how-to-delete-a-puzzle)
-- [How to set the puzzle title](#how-to-set-the-puzzle-title)
 - [How to import a puzzle](#how-to-import-a-puzzle)
 - [How to export a puzzle](#how-to-export-a-puzzle)
 - [How to check puzzle validity](#how-to-check-puzzle-validity)
 - [Understanding working copies](#understanding-working-copies)
 
 
-## How to set the puzzle title
-
-**Puzzle > Edit title…** (Puzzle mode only) — sets an internal title embedded in export files. This is separate from the puzzle's filename and is what appears in the published puzzle (for example, in the header of a NYT submission PDF).
 
 ---
 
