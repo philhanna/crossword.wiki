@@ -8,3 +8,4 @@ Click **Stats** in the action bar (available in both modes). The Stats tab shows
 
 This is useful both while filling (to catch problems early) and at the end (to confirm the puzzle is ready for export).
 
+![puzzle validity](images/PuzzleValidity.png)
