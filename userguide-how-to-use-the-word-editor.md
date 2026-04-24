@@ -34,3 +34,10 @@ With a word selected, type directly:
 | Escape | Commit pending changes and deselect |
 
 Changes are sent to the server when you move to a different word, open the word editor, save, or close. The app bar shows **● Unsaved** when there are unsaved changes and **✓ Saved** after a successful save.
+
+### Letter frequency
+
+As a guide to letters you might want at each position in a word,
+consider this:
+
+![letter frequency](images/Most-Common-Letters-at-Each-Position.png) 
