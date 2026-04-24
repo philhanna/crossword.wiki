@@ -5,7 +5,7 @@ The frontend is a plain-JavaScript single-page application (SPA). There is no fr
 ## Files
 
 - `frontend/index.html` — single HTML page; all markup is here
-- `frontend/static/js/app.js` — all application logic (~2140 lines)
+- `frontend/static/js/app.js` — all application logic (~2325 lines)
 - `frontend/static/css/style.css` — base styles
 - `frontend/static/css/theme.css` — design-token overrides (colors, fonts)
 - `frontend/static/images/mozart-crossword.png` — header logo
@@ -83,8 +83,10 @@ The editor is a single unified view for both Grid mode and Puzzle mode (there is
 | Puzzle > Edit title | `editor` + Puzzle mode |
 | Puzzle > Switch to Grid mode | `editor` + currently in Puzzle mode |
 | Puzzle > Switch to Puzzle mode | `editor` + currently in Grid mode |
-| Import > AcrossLite | `home` |
-| Export > all four formats | always |
+| Import > AcrossLite text | `home` |
+| Import > AcrossLite binary (.puz) | `home` |
+| Import > Xword xd | `home` |
+| Export > all five formats | always |
 
 Items are toggled with `w3-disabled` CSS class.
 
@@ -176,8 +178,8 @@ Single-click = select across word; double-click = select down word (280 ms timer
 |---|---|
 | `clues` | Clue lists (default) |
 | `word` | Word editor panel (when open) |
-| `stats` | Stats panel (when loaded) |
-| `fill-order` | Fill order panel (when loaded) |
+
+Stats and Fill Order are not tab buttons in puzzle mode. The action bar's Stats and Fill Order buttons trigger `do_puzzle_stats()` / `do_puzzle_fill_order()`, which fetch data and set `AppState.sidebarTab` to `stats` / `fill-order`; `renderPuzzleEditorRhs()` renders the appropriate panel in the content area but does not add a clickable tab for it.
 
 Switching tabs is handled by `_switchSidebarTab(tab)`, which fetches data if needed before rendering.
 
@@ -230,22 +232,29 @@ Grid mode only. `do_puzzle_generate_grid()` calls `POST /api/puzzles/{wn}/grid/g
 
 ## Export
 
-`do_export(format)` — format is `'puz'` (Across Lite), `'xml'` (Crossword Compiler), `'nyt'` (New York Times), or `'solver'` (Solver PDF).
+`do_export(format)` — format is one of five strings. If a named puzzle is open in the editor it is exported directly; otherwise a preview chooser lets the user pick one.
 
-- If a named puzzle is open in the editor, exports it directly
-- Otherwise, shows a preview chooser to pick a puzzle
+`_downloadExport(name, format)` builds the endpoint URL from `endpointMap`, fetches it using raw `fetch()` (not `apiFetch`), checks `resp.ok`, then creates a temporary `<a>` with a `download` attribute to trigger a browser download.
 
-`_downloadExport(name, format)` fetches the export endpoint using raw `fetch()` (not `apiFetch`), checks `resp.ok`, creates a temporary `<a>` with `download` attribute to trigger a browser download.
+| Format arg | Endpoint | Filename | Label |
+|---|---|---|---|
+| `puz` | `acrosslite` | `acrosslite-{name}.txt` | Across Lite text |
+| `puzbin` | `puz` | `{name}.puz` | AcrossLite binary |
+| `xml` | `xml` | `{name}.xml` | Crossword Compiler XML |
+| `nyt` | `nytimes` | `nytimes-{name}.pdf` | New York Times PDF |
+| `solver` | `solver-pdf` | `{name}-solver.pdf` | Solver PDF |
 
-Export filename conventions:
-- `puz` → `acrosslite-{name}.txt`
-- `xml` → `{name}.xml`
-- `nyt` → `nytimes-{name}.pdf`
-- `solver` → `{name}-solver.pdf`
+## Import
 
-## Import AcrossLite
+Three import functions share the same pattern: open a hidden `<input type="file">`, strip the file extension to pre-populate the puzzle name, prompt the user to confirm it, POST to the import endpoint, then open the imported puzzle in the editor.
 
-`do_puzzle_import()` — opens a hidden `<input type="file" accept=".txt">`, pre-populates the puzzle name from the filename, prompts the user to confirm the name, then calls `POST /api/import/acrosslite` with `{name, content}`. On success, opens the imported puzzle in the editor.
+| Function | File type | `accept` | Endpoint | Request body |
+|---|---|---|---|---|
+| `do_puzzle_import()` | AcrossLite text | `.txt` | `POST /api/import/acrosslite` | `{name, content}` (UTF-8 text) |
+| `do_puzzle_import_puz()` | AcrossLite binary | `.puz` | `POST /api/import/puz` | `{name, content_b64}` (base64 via `btoa`) |
+| `do_puzzle_import_xd()` | Xword xd | `.xd` | `POST /api/import/xd` | `{name, content}` (UTF-8 text) |
+
+The `.puz` importer reads the file as an `ArrayBuffer` and base64-encodes it with `btoa(String.fromCharCode(...new Uint8Array(buf)))` before sending, because `.puz` is a binary format.
 
 ## HTTP Communication
 
