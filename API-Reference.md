@@ -3,6 +3,8 @@
 All routes are registered in `crossword/http_server/main.py` → `register_routes()`.
 Handler modules are in `crossword/http_server/`.
 
+> Updated to match the current route registry in `crossword/http_server/main.py`.
+
 ## Static
 
 `static_handlers.py`
@@ -43,8 +45,8 @@ Handler modules are in `crossword/http_server/`.
 | POST | `/api/puzzles/{name}/grid/undo` | `handle_undo_puzzle_grid` |
 | POST | `/api/puzzles/{name}/grid/redo` | `handle_redo_puzzle_grid` |
 | PUT | `/api/puzzles/{name}/cells/{r}/{c}` | `handle_set_cell_letter` |
-| GET | `/api/puzzles/{name}/words/{seq}/{dir}` | `handle_get_word_at` |
-| PUT | `/api/puzzles/{name}/words/{seq}/{dir}` | `handle_set_word_clue` |
+| GET | `/api/puzzles/{name}/words/{seq}/{direction}` | `handle_get_word_at` |
+| PUT | `/api/puzzles/{name}/words/{seq}/{direction}` | `handle_set_word_clue` |
 | POST | `/api/puzzles/{name}/undo` | `handle_undo_puzzle` |
 | POST | `/api/puzzles/{name}/redo` | `handle_redo_puzzle` |
 | GET | `/api/puzzles/{name}/preview` | `handle_get_puzzle_preview` |
@@ -61,8 +63,8 @@ Handler modules are in `crossword/http_server/`.
 | GET | `/api/words/all` | `handle_get_all_words` |
 | GET | `/api/words/validate` | `handle_validate_word` |
 | GET | `/api/words/{word}/definitions` | `handle_get_word_definitions` |
-| GET | `/api/puzzles/{name}/words/{seq}/{dir}/constraints` | `handle_get_word_constraints` |
-| GET | `/api/puzzles/{name}/words/{seq}/{dir}/suggestions` | `handle_get_ranked_suggestions` |
+| GET | `/api/puzzles/{name}/words/{seq}/{direction}/constraints` | `handle_get_word_constraints` |
+| GET | `/api/puzzles/{name}/words/{seq}/{direction}/suggestions` | `handle_get_ranked_suggestions` |
 
 ## Export
 
@@ -75,6 +77,7 @@ Handler modules are in `crossword/http_server/`.
 | GET | `/api/export/puzzles/{name}/nytimes` | `handle_export_puzzle_to_nytimes` |
 | GET | `/api/export/puzzles/{name}/json` | `handle_export_puzzle_to_json` |
 | GET | `/api/export/puzzles/{name}/solver-pdf` | `handle_export_puzzle_to_solver_pdf` |
+| GET | `/api/export/puzzles/{name}/puz` | `handle_export_puzzle_to_puz` |
 
 ## Import
 
@@ -83,3 +86,5 @@ Handler modules are in `crossword/http_server/`.
 | Method | Path | Handler |
 |--------|------|---------|
 | POST | `/api/import/acrosslite` | `handle_import_puzzle_from_acrosslite` |
+| POST | `/api/import/puz` | `handle_import_puzzle_from_puz` |
+| POST | `/api/import/xd` | `handle_import_puzzle_from_xd` |
