@@ -2,8 +2,8 @@
 
 The word editor opens in the **Word** sidebar tab. While it is open, keyboard input goes to the editor fields rather than directly into the grid.
 
-- **Answer** — edit the answer directly, or use Suggest to pick a word
-(see [[how to fill answers| #how-to-fill-answers]]), below.
+- **Answer** — edit the answer directly, or use `Suggest` to pick a word
+(see [how to fill answers](#how-to-fill-answers), below).
 Dots represent blank cells.
 - **Clue** — free-text entry for the clue.  See [[how to write clues | userguide-how-to-write-clues]]
 - **Suggest / Constrained** — fetch ranked word candidates for the current pattern. Click a word in the list to fill the answer field.  See [[using suggestions | userguide-using-suggestions]]
