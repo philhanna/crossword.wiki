@@ -40,4 +40,6 @@ Changes are sent to the server when you move to a different word, open the word 
 As a guide to letters you might want at each position in a word,
 consider this:
 
-![letter frequency](images/Most-Common-Letters-at-Each-Position.png) 
+![letter frequency](images/commonest_letters.png)
+
+ 
