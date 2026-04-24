@@ -21,28 +21,14 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to write clues](userguide-how-to-write-clues)
 - [How to save](userguide-how-to-save)
 - [How to open an existing puzzle](userguide-how-to-open-an-existing-puzzle)
-- [How to close a puzzle](#how-to-close-a-puzzle)
-- [How to delete a puzzle](#how-to-delete-a-puzzle)
+- [How to close a puzzle](userguide-how-to-close-a-puzzle)
+- [How to delete a puzzle](userguide-how-to-delete-a-puzzle)
 - [How to set the puzzle title](#how-to-set-the-puzzle-title)
 - [How to export a puzzle](#how-to-export-a-puzzle)
 - [How to import an Across Lite puzzle](#how-to-import-an-across-lite-puzzle)
 - [How to check puzzle validity](#how-to-check-puzzle-validity)
 - [Understanding working copies](#understanding-working-copies)
 
-
----
-
-## How to close a puzzle
-
-**Puzzle > Close** — if there are unsaved changes you will be asked to confirm before closing. Closing without saving discards all edits since the last save.
-
----
-
-## How to delete a puzzle
-
-**Puzzle > Delete…** — shows a preview chooser. Select a puzzle and confirm the deletion. If you delete the puzzle currently open in the editor, the editor closes and you return to the home screen.
-
----
 
 ## How to set the puzzle title
 
