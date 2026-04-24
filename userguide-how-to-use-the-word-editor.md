@@ -7,7 +7,8 @@ The word editor opens in the **Word** sidebar tab. While it is open, keyboard in
 Dots represent blank cells.
 - **Clue** — free-text entry for the clue.  See [[how to write clues | userguide-how-to-write-clues]]
 - **Suggest / Constrained** — fetch ranked word candidates for the current pattern. Click a word in the list to fill the answer field.  See [[using suggestions | userguide-using-suggestions]]
-- **Constraints** — opens a popup showing each crossing position: its letter, the crossing word, and the number of words that still fit. Useful when the suggestion list is unexpectedly short.
+- **Constraints** — opens a popup showing each crossing position: its letter, the crossing word, and the number of words that still fit. Useful when the suggestion list is unexpectedly short. See
+[[looking up constraints | userguide-lookup-constraints]].
 - **Definitions** — opens a popup with dictionary definitions for the current answer (only enabled when the answer has no blanks). See [[looking up definitions | userguide-lookup-defintions]]
 - **Apply** — saves the answer and clue and closes the editor.
 - **Cancel** (or × or Escape) — discards changes and returns to direct keyboard entry.
