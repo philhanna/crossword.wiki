@@ -4,6 +4,7 @@ _**Crossword Composer**_ lets you build a crossword puzzle from scratch in a bro
 * Design the grid — toggle black cells, keep the grid symmetric, rotate 90°, or auto-generate a legal pattern.
 * Fill the puzzle — type answers directly into the grid or use the word editor with ranked suggestions filtered by crossing letters.
 * Write the clues — enter clues in the word editor; they appear in the across/down clue lists in real time.
+* Import — bring in an existing puzzle from an Across Lite text file, an AcrossLite binary `.puz` file, or an xword `.xd` file.
 * Export — download the finished puzzle as an Across Lite .txt, Crossword Compiler XML, NYT submission PDF, or a solver PDF.
 
 All edits are auto-saved to a working copy so you never lose work mid-session. The Save command promotes the working copy to your named puzzle.
@@ -24,8 +25,8 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to close a puzzle](userguide-how-to-close-a-puzzle)
 - [How to delete a puzzle](userguide-how-to-delete-a-puzzle)
 - [How to set the puzzle title](#how-to-set-the-puzzle-title)
+- [How to import a puzzle](#how-to-import-a-puzzle)
 - [How to export a puzzle](#how-to-export-a-puzzle)
-- [How to import an Across Lite puzzle](#how-to-import-an-across-lite-puzzle)
 - [How to check puzzle validity](#how-to-check-puzzle-validity)
 - [Understanding working copies](#understanding-working-copies)
 
@@ -33,6 +34,18 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 ## How to set the puzzle title
 
 **Puzzle > Edit title…** (Puzzle mode only) — sets an internal title embedded in export files. This is separate from the puzzle's filename and is what appears in the published puzzle (for example, in the header of a NYT submission PDF).
+
+---
+
+## How to import a puzzle
+
+**Import > …** (available from the home screen only) — opens a file picker. Select the puzzle file. The puzzle name is pre-filled from the filename; edit it if you want something different, then click OK. The imported puzzle opens in the editor immediately.
+
+| Format | File | Use it for |
+|--------|------|-----------|
+| **AcrossLite text** | `.txt` | Puzzles distributed in the plain-text Across Lite format |
+| **AcrossLite binary** | `.puz` | Puzzles in the binary `.puz` format used by many crossword apps |
+| **Xword xd** | `.xd` | Puzzles in the open xword xd text format |
 
 ---
 
@@ -48,12 +61,6 @@ The Export menu is always available. If a named puzzle is open it is exported di
 | **Solver PDF** | Printable blank puzzle PDF for solving on paper |
 
 The file downloads automatically through the browser.
-
----
-
-## How to import an Across Lite puzzle
-
-**Import > AcrossLite…** (available from the home screen only) — opens a file picker. Select a `.txt` Across Lite file. The puzzle name is pre-filled from the filename; edit it if you want something different, then click OK. The imported puzzle opens in the editor immediately.
 
 ---
 
