@@ -19,8 +19,8 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to use the word editor](userguide-how-to-use-the-word-editor)
 - [How to fill answers](userguide-how-to-fill-answers)
 - [How to write clues](userguide-how-to-write-clues)
-- [How to save](#how-to-save)
-- [How to open an existing puzzle](#how-to-open-an-existing-puzzle)
+- [How to save](userguide-how-to-save)
+- [How to open an existing puzzle](userguide-how-to-open-an-existing-puzzle)
 - [How to close a puzzle](#how-to-close-a-puzzle)
 - [How to delete a puzzle](#how-to-delete-a-puzzle)
 - [How to set the puzzle title](#how-to-set-the-puzzle-title)
@@ -29,21 +29,6 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to check puzzle validity](#how-to-check-puzzle-validity)
 - [Understanding working copies](#understanding-working-copies)
 
----
-
-## How to save
-
-**Puzzle > Save** (or the **Save** button in the action bar) — writes the current state to the saved original. If the puzzle has no name yet you will be prompted for one.
-
-**Puzzle > Save as…** — saves a copy under a new name. The editor switches to the copy; the original is left unchanged.
-
-**Puzzle > Rename…** — renames the current puzzle. Only available after the puzzle has been saved at least once. Prompts for a new name; asks for confirmation if the name already exists.
-
----
-
-## How to open an existing puzzle
-
-**Puzzle > Open puzzle…** — shows a preview chooser of all your saved puzzles. Click one to open it. If another puzzle is currently open you will be asked to save or discard changes first.
 
 ---
 
