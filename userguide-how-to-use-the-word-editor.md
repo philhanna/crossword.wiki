@@ -4,7 +4,7 @@ The word editor opens in the **Word** sidebar tab. While it is open, keyboard in
 
 - **Answer** — edit the answer directly, or use Suggest to pick a word. Dots represent blank cells.
 - **Clue** — free-text entry for the clue.  See [[how to write clues | userguide-how-to-write-clues]]
-- **Suggest / Constrained** — fetch ranked word candidates for the current pattern. Click a word in the list to fill the answer field.
+- **Suggest / Constrained** — fetch ranked word candidates for the current pattern. Click a word in the list to fill the answer field.  See [[using suggestions | userguide-using-suggestions]]
 - **Constraints** — opens a popup showing each crossing position: its letter, the crossing word, and the number of words that still fit. Useful when the suggestion list is unexpectedly short.
 - **Definitions** — opens a popup with dictionary definitions for the current answer (only enabled when the answer has no blanks). See [[looking up definitions | userguide-lookup-defintions]]
 - **Apply** — saves the answer and clue and closes the editor.
@@ -31,10 +31,6 @@ With a word selected, type directly:
 | Escape | Commit pending changes and deselect |
 
 Changes are sent to the server when you move to a different word, open the word editor, save, or close. The app bar shows **● Unsaved** when there are unsaved changes and **✓ Saved** after a successful save.
-
-### Using suggestions
-
-If you are stuck on a word, open the word editor (see above) and click **Suggest**. With **Constrained** checked (the default), results are filtered to words whose letters are compatible with crossing answers and ranked by crossword fitness (see [suggested words score.md]([suggested-words-score.md]])). Uncheck **Constrained** to search the full dictionary.
 
 ### Using fill order
 
