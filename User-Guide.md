@@ -19,6 +19,7 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to open an existing puzzle](userguide-how-to-open-an-existing-puzzle)
 - [How to design a grid](userguide-how-to-design-a-grid)
 - [How to use the word editor](userguide-how-to-use-the-word-editor)
+- [Using fill order](userguide-using-fill-order)
 - [How to write clues](userguide-how-to-write-clues)
 - [How to check puzzle validity](userguide-how-to-check-the-puzzle-validity)
 - [How to set the puzzle title](userguide-how-to-set-the-puzzle-title)
