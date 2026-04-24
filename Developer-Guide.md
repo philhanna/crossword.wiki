@@ -13,3 +13,9 @@
 
 The backend follows a **Hexagonal (Ports & Adapters)** design. Domain objects never touch the database directly; adapters implement the persistence ports.
 
+## See also
+
+- [[API-Reference]] — every REST endpoint, request/response shapes
+- [[Frontend-Internals]] — `AppState`, SVG rendering, view machine, keyboard handling
+- [[Contact-Points]] — how each frontend action maps to API calls
+- [[Database-Schema]] — table layout, working-copy pattern, indexes
