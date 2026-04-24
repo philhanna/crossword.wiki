@@ -38,7 +38,10 @@ Changes are sent to the server when you move to a different word, open the word 
 ### Letter frequency
 
 As a guide to letters you might want at each position in a word,
-consider this:
+consider the letter frequency.  Overall, in English words, the
+commonest letters (in order) are `E T A O I N S H R D L U`, etc.
+However, this depends on the position of the letter within the
+word.  Consider this: 
 
 ![letter frequency](images/commonest_letters.png)
 
