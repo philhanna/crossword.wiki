@@ -78,6 +78,7 @@ Handler modules are in `crossword/http_server/`.
 | GET | `/api/export/puzzles/{name}/json` | `handle_export_puzzle_to_json` |
 | GET | `/api/export/puzzles/{name}/solver-pdf` | `handle_export_puzzle_to_solver_pdf` |
 | GET | `/api/export/puzzles/{name}/puz` | `handle_export_puzzle_to_puz` |
+| GET | `/api/export/puzzles/{name}/xd` | `handle_export_puzzle_to_xd` |
 
 ## Import
 

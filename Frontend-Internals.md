@@ -86,7 +86,7 @@ The editor is a single unified view for both Grid mode and Puzzle mode (there is
 | Import > AcrossLite text | `home` |
 | Import > AcrossLite binary (.puz) | `home` |
 | Import > Xword xd | `home` |
-| Export > all five formats | always |
+| Export > all six formats | always |
 
 Items are toggled with `w3-disabled` CSS class.
 
@@ -240,6 +240,7 @@ Grid mode only. `do_puzzle_generate_grid()` calls `POST /api/puzzles/{wn}/grid/g
 |---|---|---|---|
 | `puz` | `acrosslite` | `acrosslite-{name}.txt` | Across Lite text |
 | `puzbin` | `puz` | `{name}.puz` | AcrossLite binary |
+| `xd` | `xd` | `{name}.xd` | xword xd |
 | `xml` | `xml` | `{name}.xml` | Crossword Compiler XML |
 | `nyt` | `nytimes` | `nytimes-{name}.pdf` | New York Times PDF |
 | `solver` | `solver-pdf` | `{name}-solver.pdf` | Solver PDF |
