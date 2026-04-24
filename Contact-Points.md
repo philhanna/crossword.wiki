@@ -84,7 +84,7 @@ Three import paths share the same UX pattern: trigger a hidden `<input type="fil
 |---|---|---|---|---|
 | Import > AcrossLite text | `do_puzzle_import()` | `.txt` | `POST /api/import/acrosslite` | `{name, content}` — UTF-8 text |
 | Import > AcrossLite binary | `do_puzzle_import_puz()` | `.puz` | `POST /api/import/puz` | `{name, content_b64}` — file read as `ArrayBuffer`, base64-encoded via `btoa` |
-| Import > xword xd | `do_puzzle_import_xd()` | `.xd` | `POST /api/import/xd` | `{name, content}` — UTF-8 text |
+| Import > xword xd… | `do_puzzle_import_xd()` | `.xd` | `POST /api/import/xd` | `{name, content}` — UTF-8 text |
 
 ---
 
@@ -185,7 +185,7 @@ Undo/Redo in puzzle mode (toolbar buttons):
 
 ## Export
 
-**Publish > …** → `do_export(format)`:
+**Export > …** → `do_export(format)`:
 - If a puzzle is open **and** saved (`AppState.puzzleName` set): uses that name directly
 - Otherwise: `GET /api/puzzles` + preview chooser to let the user pick a puzzle
 
@@ -193,11 +193,11 @@ Undo/Redo in puzzle mode (toolbar buttons):
 
 | Menu item | format arg | API path | Downloaded as |
 |---|---|---|---|
-| Publish > AcrossLite text | `puz` | `GET /api/export/puzzles/{name}/acrosslite` | `acrosslite-{name}.txt` |
-| Publish > AcrossLite binary | `puzbin` | `GET /api/export/puzzles/{name}/puz` | `{name}.puz` |
-| Publish > CW Compiler | `xml` | `GET /api/export/puzzles/{name}/xml` | `{name}.xml` |
-| Publish > NYT | `nyt` | `GET /api/export/puzzles/{name}/nytimes` | `nytimes-{name}.pdf` |
-| Publish > Solver PDF | `solver` | `GET /api/export/puzzles/{name}/solver-pdf` | `{name}-solver.pdf` |
+| Export > AcrossLite text | `puz` | `GET /api/export/puzzles/{name}/acrosslite` | `acrosslite-{name}.txt` |
+| Export > AcrossLite binary | `puzbin` | `GET /api/export/puzzles/{name}/puz` | `{name}.puz` |
+| Export > Crossword Compiler | `xml` | `GET /api/export/puzzles/{name}/xml` | `{name}.xml` |
+| Export > New York Times | `nyt` | `GET /api/export/puzzles/{name}/nytimes` | `nytimes-{name}.pdf` |
+| Export > Solver PDF | `solver` | `GET /api/export/puzzles/{name}/solver-pdf` | `{name}-solver.pdf` |
 
 The blob is downloaded via a temporary `<a download>` element injected into and removed from the DOM.
 `GET /api/export/puzzles/{name}/json` exists on the server but is not wired to a menu item.
