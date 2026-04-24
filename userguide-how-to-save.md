@@ -1,4 +1,4 @@
-## How to save
+## How to save a puzzle
 
 **Puzzle > Save** (or the **Save** button in the action bar) — writes the current state to the saved original. If the puzzle has no name yet you will be prompted for one.
 

@@ -22,7 +22,7 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to write clues](userguide-how-to-write-clues)
 - [How to check puzzle validity](userguide-how-to-check-puzzle-validity)
 - [How to set the puzzle title](userguide-how-to-set-the-puzzle-title)
-- [How to save](userguide-how-to-save)
+- [How to save a puzzle](userguide-how-to-save)
 - [How to close a puzzle](userguide-how-to-close-a-puzzle)
 - [How to delete a puzzle](userguide-how-to-delete-a-puzzle)
 - [How to export a puzzle](userguide-how-to-export-a-puzzle)
