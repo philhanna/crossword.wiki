@@ -28,4 +28,4 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to delete a puzzle](userguide-how-to-delete-a-puzzle)
 - [How to export a puzzle](userguide-how-to-export-a-puzzle)
 - [How to import a puzzle](userguide-how-to-import-a-puzzle)
-- [Understanding working copies](#understanding-working-copies)
+- [Understanding working copies](userguide-understanding-working-copies)
