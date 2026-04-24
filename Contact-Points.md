@@ -76,14 +76,15 @@ settings (currently `message_line_timeout_ms`). `showView('home')` runs uncondit
 3. Confirm dialog → `DELETE /api/puzzles/{name}`
 4. If the deleted puzzle is currently open, also runs `_doPuzzleCloseConfirmed()`
 
-### Importing AcrossLite
+### Importing
 
-**Import > AcrossLite** → `do_puzzle_import()`:
-1. Triggers a hidden `<input type="file">` — user picks a `.txt` file
-2. Prompts for a puzzle name (pre-filled from the filename)
-3. Reads file content with `file.text()`
-4. `POST /api/import/acrosslite` body `{name, content}`
-5. On success, calls `_openPuzzleInEditor(name)`
+Three import paths share the same UX pattern: trigger a hidden `<input type="file">`, pre-fill the puzzle name from the filename (extension stripped), prompt the user to confirm the name, post to the endpoint, then call `_openPuzzleInEditor(name)` on success.
+
+| Menu item | Function | File | Endpoint | Body |
+|---|---|---|---|---|
+| Import > AcrossLite text | `do_puzzle_import()` | `.txt` | `POST /api/import/acrosslite` | `{name, content}` — UTF-8 text |
+| Import > AcrossLite binary | `do_puzzle_import_puz()` | `.puz` | `POST /api/import/puz` | `{name, content_b64}` — file read as `ArrayBuffer`, base64-encoded via `btoa` |
+| Import > xword xd | `do_puzzle_import_xd()` | `.xd` | `POST /api/import/xd` | `{name, content}` — UTF-8 text |
 
 ---
 
@@ -192,7 +193,8 @@ Undo/Redo in puzzle mode (toolbar buttons):
 
 | Menu item | format arg | API path | Downloaded as |
 |---|---|---|---|
-| Publish > AcrossLite | `puz` | `GET /api/export/puzzles/{name}/acrosslite` | `acrosslite-{name}.txt` |
+| Publish > AcrossLite text | `puz` | `GET /api/export/puzzles/{name}/acrosslite` | `acrosslite-{name}.txt` |
+| Publish > AcrossLite binary | `puzbin` | `GET /api/export/puzzles/{name}/puz` | `{name}.puz` |
 | Publish > CW Compiler | `xml` | `GET /api/export/puzzles/{name}/xml` | `{name}.xml` |
 | Publish > NYT | `nyt` | `GET /api/export/puzzles/{name}/nytimes` | `nytimes-{name}.pdf` |
 | Publish > Solver PDF | `solver` | `GET /api/export/puzzles/{name}/solver-pdf` | `{name}-solver.pdf` |
