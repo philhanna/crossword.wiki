@@ -195,6 +195,7 @@ Undo/Redo in puzzle mode (toolbar buttons):
 |---|---|---|---|
 | Export > AcrossLite text | `puz` | `GET /api/export/puzzles/{name}/acrosslite` | `acrosslite-{name}.txt` |
 | Export > AcrossLite binary | `puzbin` | `GET /api/export/puzzles/{name}/puz` | `{name}.puz` |
+| Export > xword xd | `xd` | `GET /api/export/puzzles/{name}/xd` | `{name}.xd` |
 | Export > Crossword Compiler | `xml` | `GET /api/export/puzzles/{name}/xml` | `{name}.xml` |
 | Export > New York Times | `nyt` | `GET /api/export/puzzles/{name}/nytimes` | `nytimes-{name}.pdf` |
 | Export > Solver PDF | `solver` | `GET /api/export/puzzles/{name}/solver-pdf` | `{name}-solver.pdf` |
