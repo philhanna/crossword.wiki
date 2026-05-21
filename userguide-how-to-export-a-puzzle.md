@@ -10,5 +10,6 @@ The Export menu is always available. If a named puzzle is open it is exported di
 | **Crossword Compiler** | Exchanging with Crossword Compiler software (`.xml`) |
 | **New York Times** | Formatted PDF for NYT-style submission |
 | **Solver PDF** | Printable blank puzzle PDF for solving on paper |
+| **Solved PDF** | Printable PDF with the filled-in grid and clues, for answer keys |
 
 The file downloads automatically through the browser.

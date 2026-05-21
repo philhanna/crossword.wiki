@@ -33,3 +33,11 @@ On Linux/macOS you can also use the provided helper script:
 
 Then open **http://localhost:5000** (or whatever `host`/`port` you configured).
 This starts the HTTP server on the host and port specified in `config.yaml`. Stop it at any time with `Ctrl-C`.
+
+### Logging
+
+The server honors the `log_level` setting in `config.yaml` (one of
+`CRITICAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG`, `NOTSET`). Set it to
+`DEBUG` to see per-request logging, or to `WARNING` for a quieter console.
+The configured level applies to both the application and the built-in
+HTTP request log.

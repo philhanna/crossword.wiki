@@ -28,7 +28,9 @@ mkdir %APPDATA%\crossword
 copy samples\config.yaml %APPDATA%\crossword\config.yaml
 ```
 
-Then edit that `config.yaml` file:
+The sample config is prewired to the bundled sample files under `samples/`,
+so it works out of the box from the repository root. Edit the copied
+`config.yaml` to change paths or settings:
 
 ```yaml
 # host: IP address the server will bind to (required)
@@ -38,10 +40,14 @@ host: 127.0.0.1
 port: 5000
 
 # dbfile: fully qualified path to the SQLite 3 database (required)
-dbfile: /path/to/crossword.db
+dbfile: samples/crossword.db
 
-# word_file: fully qualified path to the word list file
-word_file: /path/to/words.db
+# xdfile: fully qualified path to the crossword archive database
+#         (used when creating puzzles from real-world grid layouts)
+xdfile: samples/sample_grids.db
+
+# word_file: fully qualified path to the ASCII word list file
+word_file: samples/words.txt
 
 # log_level: one of CRITICAL, ERROR, WARNING, INFO, DEBUG, NOTSET
 log_level: INFO
@@ -59,3 +65,12 @@ message_line_timeout_ms: 3000
 ```
 
 `host`, `port`, and `dbfile` are required — the server will not start without them.
+
+### Bundled sample data
+
+The repository ships with sample data under `samples/` so a fresh checkout
+can run without any external files:
+
+- `samples/crossword.db` — empty SQLite database for your grids and puzzles
+- `samples/sample_grids.db` — collection of real-world grid layouts for `xdfile`
+- `samples/words.txt` — ASCII word list used by the word-suggestion engine
