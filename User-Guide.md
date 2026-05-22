@@ -1,13 +1,13 @@
 # User Guide
 _**Crossword Composer**_ lets you build a crossword puzzle from scratch in a browser:
 
-* Design the grid — toggle black cells, keep the grid symmetric, rotate 90°, or auto-generate a legal pattern.
-* Fill the puzzle — type answers directly into the grid or use the word editor with ranked suggestions filtered by crossing letters.
-* Write the clues — enter clues in the word editor; they appear in the across/down clue lists in real time.
-* Export — download the finished puzzle as an Across Lite .txt, Crossword Compiler XML, NYT submission PDF, or a solver PDF.
-* Import — bring in an existing puzzle from an Across Lite text file, an AcrossLite binary `.puz` file, or an xword `.xd` file.
+* Design the grid - toggle black cells, keep the grid symmetric, rotate 90 degrees, or auto-generate a legal pattern.
+* Fill the puzzle - type answers directly into the grid or use the word editor with ranked suggestions filtered by crossing letters.
+* Write the clues - enter clues in the word editor; they appear in the clue lists in real time.
+* Export - download the finished puzzle as an Across Lite `.txt`, Crossword Compiler XML, NYT submission PDF, solver PDF, or solved PDF.
+* Import - bring in an existing puzzle from an Across Lite text file, an AcrossLite binary `.puz` file, or an xword `.xd` file.
 
-All edits are auto-saved to a working copy so you never lose work mid-session. The Save command promotes the working copy to your named puzzle.
+All edits are written to a working copy so you do not lose in-progress changes mid-session. The **Save** command promotes the working copy to your named puzzle.
 
 ---
 
@@ -28,3 +28,4 @@ All edits are auto-saved to a working copy so you never lose work mid-session. T
 - [How to export a puzzle](userguide-how-to-export-a-puzzle)
 - [How to import a puzzle](userguide-how-to-import-a-puzzle)
 - [Understanding working copies](userguide-understanding-working-copies)
+

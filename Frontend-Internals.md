@@ -1,330 +1,549 @@
 # Frontend
 
-The frontend is a plain-JavaScript single-page application (SPA). There is no framework — no React, Vue, or Angular.
+The frontend is a plain-JavaScript single-page application. There is no framework and no build step. The browser loads a single HTML page plus a small set of global-script files that cooperate through shared state on `AppState`.
 
 ## Files
 
-- `frontend/index.html` — single HTML page; all markup is here
-- `frontend/static/js/app.js` — all application logic (~2325 lines)
-- `frontend/static/css/style.css` — base styles
-- `frontend/static/css/theme.css` — design-token overrides (colors, fonts)
-- `frontend/static/images/mozart-crossword.png` — header logo
+- `frontend/index.html` - single HTML shell, top-level layout, permanent dialogs, hidden file inputs, and script tags
+- `frontend/static/js/state.js` - constants plus the global `AppState` object
+- `frontend/static/js/ui.js` - generic UI helpers, modal helpers, chooser previews, menu state, and top-level view switching
+- `frontend/static/js/svg.js` - client-side SVG rendering for grids and puzzles
+- `frontend/static/js/word-editor.js` - selection state, click handling, keyboard editing, and the word-editor sidebar
+- `frontend/static/js/puzzle-editor.js` - editor rendering, clue/stats/fill-order panels, grid operations, puzzle CRUD, import, and export
+- `frontend/static/js/settings.js` - settings panel schema, rendering, save flow, and bootstrap
+- `frontend/static/css/style.css` - core styles
+- `frontend/static/css/theme.css` - theme variables and visual overrides
 
-The server serves these files directly. `app.js` is loaded at the bottom of `index.html` as a plain `<script>` tag.
+The scripts are loaded in dependency order at the bottom of `index.html`:
 
-## Layout
+1. `state.js`
+2. `ui.js`
+3. `svg.js`
+4. `word-editor.js`
+5. `puzzle-editor.js`
+6. `settings.js`
 
-The page has four stacked regions:
+Because these are plain script tags rather than ES modules, functions are shared through the global scope. Ordering matters.
 
-- **App bar** — logo + title (left), puzzle info strip (center), navigation (right: Puzzle / Import / Export menus + Help link)
-- **Action bar** (`#action-bar`) — toolbar rendered by JS when a puzzle is open; hidden on the home view
-- **Message line** (`#ml`) — fixed-position notification strip; positioned just below whichever bar is lowest
-- **Main workspace** (`#workspace`) — two side-by-side panes:
-  - `#lhs` — puzzle SVG
-  - `#rhs` — tabbed sidebar (clue lists, word editor, stats, fill order)
+## Page layout
 
-The app bar center area (`#app-bar-puzzle-info`) shows the puzzle name, a mode badge (Grid Mode / Puzzle Mode), and a save indicator (● Unsaved / ✓ Saved) whenever a puzzle is open.
+`index.html` defines five persistent UI regions:
 
-Everything in `#lhs` and `#rhs` is replaced via `innerHTML` on every view transition.
+- App bar - brand, puzzle info strip, Puzzle/Import/Export menus, Settings button, Help link
+- Action bar (`#action-bar`) - injected by JS while a puzzle is open
+- Message line (`#ml`) - notification strip positioned just below the visible top bar
+- Workspace (`#workspace`) - left-hand grid pane `#lhs` and right-hand sidebar pane `#rhs`
+- Permanent dialogs - constraints popup, definitions popup, message box, input box, chooser, settings panel
 
-In the `home` view, `#lhs` shows a brief prompt to use the Puzzle menu and `#rhs` is empty.
+The application swaps the contents of `#lhs` and `#rhs` on view changes. Dialog shells remain mounted all the time and are shown or hidden with `display`.
 
-## Application State
+## Application state
 
-A single global object `AppState` holds all runtime state:
+Runtime state lives in the global `AppState` object from `state.js`:
 
 ```js
 const AppState = {
-    view: 'home',              // 'home' | 'editor'
-    puzzleName: null,          // user-facing name (null until first Save)
-    puzzleOriginalName: null,  // backend name of the original (may be '__new__…' for unnamed)
-    puzzleWorkingName: null,   // working copy name (e.g. '__wc__a1b2c3d4')
-    puzzleData: null,          // response from GET /api/puzzles/{workingName}
-    puzzleSavedHash: null,     // checksum of puzzle at last open/save
-    editingWord: null,         // null | {seq, direction, cells, answer, clue}
-    selectedWord: null,        // null | {seq, direction, cells, initialText, currentText}
-    showingStats: false,       // true = sidebar shows stats tab
-    showingFillOrder: false,   // true = sidebar shows fill-order tab
-    sidebarTab: 'clues',       // 'clues'|'word'|'stats'|'fill-order'|'grid'
-    _statsData: null,          // cached puzzle stats response
-    _fillOrderData: null,      // cached fill-order response
-    gridStructureChanged: false, // true after Grid-mode edits until user returns to Puzzle mode
+    view: 'home',
+    puzzleName: null,
+    puzzleOriginalName: null,
+    puzzleWorkingName: null,
+    puzzleData: null,
+    puzzleSavedHash: null,
+    selectedWord: null,
+    showingStats: false,
+    showingFillOrder: false,
+    sidebarTab: 'clues',
+    _statsData: null,
+    _fillOrderCache: null,
+    fillOrderLoading: false,
+    gridStructureChanged: false,
+    puzzleThemeSpec: null,
 };
 ```
 
-`puzzleName` is what the user sees and chooses. `puzzleOriginalName` is the backend name of the saved original; for a brand-new unsaved puzzle it is an internal `__new__…` name. When the puzzle is closed without ever being named, the `__new__` original is also deleted.
+Important fields:
 
-Dirty-checking uses a djb2 hash (`_hash()`) over `JSON.stringify` of the relevant data.
+- `puzzleName` is the user-facing saved name, or `null` for a brand-new unsaved puzzle
+- `puzzleOriginalName` is the backend source name, including internal `__new__...` names
+- `puzzleWorkingName` is the mutable working-copy name, usually `__wc__...`
+- `selectedWord` tracks both grid selection and word-editor draft state
+- `_fillOrderCache` is a `Map` keyed by the current filled-cell snapshot so fill-order results can be reused safely
+- `puzzleThemeSpec` stores optional theme-word lengths entered during new-puzzle creation and is passed to grid generation
 
-## Two-State View Machine
+Dirty checking uses `_hash(JSON.stringify(...))`, a djb2-style checksum over `AppState.puzzleData.puzzle`.
 
-`showView(view)` drives the entire UI. It sets `AppState.view`, calls `updateMenu()`, clears both panels, then calls the appropriate render function:
+## View flow
 
-| State | LHS | RHS |
+The app has two top-level views:
+
+- `home`
+- `editor`
+
+`showView(view)` in `ui.js` drives transitions. It updates `AppState.view`, refreshes menu enablement, clears `#lhs` and `#rhs`, and renders either:
+
+- `renderHome()` for the landing screen
+- `renderPuzzleEditor()` for the active puzzle
+
+There is no separate top-level grid-editor view. Grid mode and Puzzle mode are sub-modes inside the `editor` view, derived from `AppState.puzzleData.mode`.
+
+## Menus and top bar
+
+`updateMenu()` in `ui.js` enables and disables menu items by toggling `w3-disabled`, `pointerEvents`, `aria-disabled`, and `tabIndex`.
+
+Current rules:
+
+- `Puzzle > New`, `Open`, and all `Import` entries are enabled only on `home`
+- `Puzzle > Save`, `Save as`, and `Close` are enabled only in `editor`
+- `Puzzle > Rename` requires an open puzzle with a user-facing name
+- `Puzzle > Delete` is always enabled
+- `Puzzle > Edit title` and `Switch to Grid mode` require Puzzle mode
+- `Puzzle > Switch to Puzzle mode` requires Grid mode
+- Export entries are always enabled
+
+The app bar center strip is rendered by `updateAppBarPuzzleInfo()`. In the editor it shows:
+
+- puzzle name or `(No name)`
+- mode badge: `Puzzle Mode` or `Grid Mode`
+- save status: `● Unsaved` or `✓ Saved`
+
+## Action bar
+
+`renderActionBar()` builds a mode-specific toolbar when `AppState.view === 'editor'`.
+
+Always present:
+
+- Save
+- Close
+- Undo
+- Redo
+- mode toggle buttons
+
+Grid-mode actions:
+
+- Rotate
+- Generate
+- Stats
+
+Puzzle-mode actions:
+
+- Edit word
+- Fill order
+- Stats
+
+Behavior details:
+
+- `Generate` is enabled only for odd grid sizes `>= 9`
+- `Close` is disabled while the word editor is open
+- `Fill order` is temporarily disabled while a fill-order request is in flight
+- Undo/redo availability comes from server flags on `puzzleData`
+
+## Home and editor layout
+
+Home view:
+
+- `#lhs` shows a simple welcome prompt
+- `#rhs` is empty
+
+Editor view:
+
+- `renderPuzzleEditorLhs()` renders the title, puzzle SVG, and keyboard hints
+- `renderPuzzleEditorRhs()` renders the sidebar tabs plus the active panel
+
+The left pane always shows the same SVG container, but click handling changes by mode:
+
+- Puzzle mode attaches `handlePuzzleClick`
+- Grid mode attaches `handleGridModeClick`
+
+## SVG rendering
+
+`svg.js` builds both preview and editor SVGs in the browser.
+
+`buildGridSvg(cells, n)`:
+
+- used for chooser previews
+- computes clue numbers with `computeGridNumbers`
+- draws black and white cells, numbers, and an outer border
+
+`buildPuzzleSvg(puzzleData, editState)`:
+
+- uses `puzzleData.grid.cells` for the black-cell structure
+- uses `puzzleData.puzzle.cells` for numbers and letters
+- highlights the selected word and active cursor when `editState` is present
+
+Current color behavior for an active word:
+
+- selected word cells: light blue
+- active cursor cell: contrasting highlight
+
+`BOXSIZE` is fixed at `32` pixels.
+
+## Selected-word model
+
+The modern frontend no longer uses a separate `editingWord` object. Instead, `selectedWord` carries both selection state and draft edits:
+
+```js
+{
+    seq,
+    direction,
+    cells,
+    originalText,
+    draftText,
+    originalClue,
+    draftClue,
+    cursorIdx,
+    editorMode, // 'puzzle' or 'word'
+}
+```
+
+That model lets the app keep one source of truth while switching between direct grid entry and the word-editor sidebar.
+
+## Puzzle mode interaction
+
+### Mouse behavior
+
+`handlePuzzleClick()` uses a 280 ms delay to distinguish:
+
+- single-click -> across selection
+- double-click -> down selection
+
+If the word editor is already open, a click first applies pending edits through `_weApplyAndClose()` before continuing.
+
+Selection flow:
+
+1. Convert click coordinates into grid row and column
+2. Ignore off-grid or black-cell clicks after settling any pending edits
+3. Find the word with `findWordAtCell(r, c, direction)`
+4. Call `selectWord(...)`
+5. Re-render the left and right panes
+
+### Direct keyboard editing
+
+When Puzzle mode is active and the word editor is closed, `_peKeydown` handles editing directly on the grid.
+
+Supported keys:
+
+- `A-Z` and space write into `draftText`
+- `Backspace` and `Delete` clear letters
+- arrow keys move within the word or switch to the crossing word
+- `Tab` and `Shift+Tab` cycle through words
+- `Escape` commits pending changes and clears selection
+
+Draft changes stay client-side until the app decides to settle the edit.
+
+### Settling edits
+
+`completeSelectedWordEdit()` is the central commit helper. When there are changes, it sends:
+
+- `PUT /api/puzzles/{workingName}/words/{seq}/{direction}`
+
+with both:
+
+- `text`
+- `clue`
+
+This helper is reused before:
+
+- changing selection
+- switching modes
+- opening stats
+- opening fill order
+- saving
+- undo/redo
+
+## Word editor sidebar
+
+`openWordEditor(seq, direction)` switches `selectedWord.editorMode` to `word`, installs `_weKeydown`, and puts the sidebar on the `word` tab.
+
+`renderWordEditorPanel()` builds:
+
+- answer input `#we-text`
+- clue input `#we-clue`
+- constrained/unconstrained suggestion controls
+- Constraints button
+- Definitions button
+- Apply and Cancel buttons
+
+Key points:
+
+- answer input displays blanks as `.`
+- clue changes live in `draftClue`
+- `Apply` calls `doWordEditOK()`, which saves through the shared commit path
+- `Cancel` calls `closeWordEditor()`, which restores `draftText` and `draftClue` from the original values and returns to clue view
+
+Keyboard behavior in `_weKeydown` mirrors the grid editor closely enough to keep editing fluid:
+
+- `Enter` in answer input fetches suggestions
+- `Enter` elsewhere applies edits
+- `Escape` closes the editor
+- arrows, letters, `Backspace`, and `Delete` update the highlighted word and the left-pane SVG
+
+## Suggestions, constraints, and definitions
+
+Suggestions can come from two endpoints:
+
+- constrained: `GET /api/puzzles/{wn}/words/{seq}/{dir}/suggestions?pattern=...`
+- unconstrained: `GET /api/words/suggestions?pattern=...`
+
+The constrained endpoint may return scored suggestions; the UI renders score bars and paginates results in pages of 5.
+
+Other word-level tools:
+
+- `doWordConstraints()` -> `GET /api/puzzles/{wn}/words/{seq}/{dir}/constraints`
+- `doWordDefinitions()` -> `GET /api/words/{word}/definitions`
+
+Definitions are enabled only when the current answer is fully filled with letters.
+
+## Sidebar panels
+
+### Clues
+
+`renderClues()` shows one direction at a time with an Across/Down toggle rather than two side-by-side lists.
+
+Each clue row includes:
+
+- clue number
+- clue text or `No clue`
+- missing-clue indicator
+- `edit` link
+
+The active list scrolls to the first unclued entry when present.
+
+### Grid info
+
+In Grid mode the default sidebar tab is `grid`, rendered by `renderGridModePanel()`. It shows:
+
+- grid size
+- word count
+- symmetry note
+- whether auto-generate is currently available
+
+### Stats
+
+`do_puzzle_stats()` fetches:
+
+- `GET /api/puzzles/{wn}/stats`
+
+`renderStatsPanel()` displays:
+
+- overall validity
+- grid size
+- word count
+- black-cell count
+- validation errors
+- word-length table
+
+### Fill order
+
+`do_puzzle_fill_order()` fetches:
+
+- `GET /api/puzzles/{wn}/fill-order`
+
+Results are cached in `_fillOrderCache` by the current filled-cell snapshot so the panel can be reopened without re-fetching when nothing has changed.
+
+`renderFillOrderPanel()` shows:
+
+- slot label
+- current pattern
+- candidate count
+- reason
+
+Clicking a row calls `_openWordFromFillOrder()` and opens that slot in the word editor.
+
+## Grid mode
+
+Grid mode edits structure rather than letters.
+
+Available operations:
+
+- toggle a cell: `PUT /api/puzzles/{wn}/grid/cells/{row}/{col}`
+- rotate grid: `POST /api/puzzles/{wn}/grid/rotate`
+- generate grid: `POST /api/puzzles/{wn}/grid/generate`
+
+If `puzzleThemeSpec` is set, generate appends `?spec=...` using the comma-joined theme lengths.
+
+`_applyGridModeUpdate(data)`:
+
+- replaces `AppState.puzzleData`
+- clears the selected word
+- marks `gridStructureChanged = true`
+- re-renders the editor
+- refreshes stats and fill-order if those panels are visible
+
+Switching back to Puzzle mode can show a notice reminding the user that entries and clues may have been recomputed.
+
+## Undo and redo
+
+Undo and redo are mode-aware:
+
+- Puzzle mode uses `/api/puzzles/{wn}/undo` and `/redo`
+- Grid mode uses `/api/puzzles/{wn}/grid/undo` and `/grid/redo`
+
+Before a Puzzle-mode undo/redo, `_puzzleUndoRedo()` settles pending word edits so the server state stays coherent.
+
+After a successful undo/redo the UI:
+
+- replaces `puzzleData`
+- clears the current selection
+- resets sidebar state to clues
+- drops cached stats for the current view
+- re-renders the editor
+
+## Puzzle lifecycle
+
+### Open
+
+`do_puzzle_open()` lists saved puzzles with `GET /api/puzzles`, filters out working copies, and opens a preview chooser.
+
+`_openPuzzleInEditor(name)` then:
+
+1. `POST /api/puzzles/{name}/open`
+2. `GET /api/puzzles/{workingName}`
+3. populates `AppState`
+4. creates an empty fill-order cache
+5. switches to `showView('editor')`
+
+### New
+
+`do_puzzle_new()` prompts for:
+
+- odd puzzle size
+- optional palindromic comma-separated theme lengths
+
+It creates an internal name like `__new__abcdefgh`, posts:
+
+- `POST /api/puzzles` with `{name, size}`
+
+then opens the working copy in the editor. Unsaved new puzzles keep `puzzleName === null`.
+
+### Save and Save As
+
+Saving uses copy semantics:
+
+- `POST /api/puzzles/{workingName}/copy`
+
+with `{new_name}`
+
+`Save` writes to the current user-facing name. `Save as` prompts for a new name and can confirm overwrite. For a never-saved puzzle, the first successful save also deletes the original internal `__new__...` record.
+
+### Rename
+
+`do_puzzle_rename()` renames the saved original through:
+
+- `POST /api/puzzles/{currentName}/rename`
+
+and updates the app bar and menu state.
+
+### Close
+
+Closing deletes the working copy:
+
+- `DELETE /api/puzzles/{workingName}`
+
+If the puzzle was never saved under a real name, closing also deletes the internal `__new__...` original.
+
+### Title editing
+
+`do_puzzle_title()` writes:
+
+- `PUT /api/puzzles/{wn}/title`
+
+then fetches the fresh puzzle state and re-renders the left pane.
+
+## Import and export
+
+### Import
+
+Imports are available only from the home screen. Each flow uses a hidden file input, prompts for a puzzle name, sends the payload, and then opens the imported puzzle.
+
+Endpoints:
+
+- AcrossLite text: `POST /api/import/acrosslite` with `{name, content}`
+- `.puz`: `POST /api/import/puz` with `{name, content_b64}`
+- `xd`: `POST /api/import/xd` with `{name, content}`
+
+Binary `.puz` files are read as an `ArrayBuffer` and base64-encoded before upload.
+
+### Export
+
+`do_export(format)` exports the open named puzzle directly, or shows a chooser if no named puzzle is open.
+
+Current format map:
+
+| Format arg | Endpoint suffix | Downloaded filename |
 |---|---|---|
-| `home` | "Use the Puzzle menu…" prompt | empty |
-| `editor` | Puzzle SVG | tabbed sidebar |
+| `puz` | `acrosslite` | `{name}.txt` |
+| `puzbin` | `puz` | `{name}.puz` |
+| `xd` | `xd` | `{name}.xd` |
+| `xml` | `xml` | `{name}.xml` |
+| `nyt` | `nytimes` | `nytimes-{name}.pdf` |
+| `solver` | `solver-pdf` | `{name}-solver.pdf` |
+| `solved` | `solved-pdf` | `{name}-solved.pdf` |
 
-The editor is a single unified view for both Grid mode and Puzzle mode (there is no separate grid-editor state).
+Downloads use raw `fetch()`, convert the response to a `Blob`, create a temporary object URL, and trigger a synthetic `<a download>`.
 
-## Menu Enable/Disable
+## Generic UI helpers
 
-`updateMenu()` is called on every view transition. Rules:
+`ui.js` provides most cross-cutting helpers:
 
-| Menu item | Enabled when |
-|---|---|
-| Puzzle > New | `home` |
-| Puzzle > Open | `home` |
-| Puzzle > Save | `editor` |
-| Puzzle > Save As | `editor` |
-| Puzzle > Rename | `editor` + puzzle has a user name |
-| Puzzle > Close | `editor` |
-| Puzzle > Delete | always |
-| Puzzle > Edit title | `editor` + Puzzle mode |
-| Puzzle > Switch to Grid mode | `editor` + currently in Puzzle mode |
-| Puzzle > Switch to Puzzle mode | `editor` + currently in Grid mode |
-| Import > AcrossLite text | `home` |
-| Import > AcrossLite binary (.puz) | `home` |
-| Import > Xword xd | `home` |
-| Export > all six formats | always |
+- `apiFetch(method, path, body)` - thin JSON wrapper around `fetch`
+- `showMessageLine()` and `clearMessageLine()` - transient notices and errors
+- `messageBox()`, `inputBox()`, `multiInputBox()` - generic dialogs
+- `showChooser()` and `showPreviewChooser()` - list and preview pickers
+- `confirmOverwriteIfExists()`, `rejectIfNameExists()`, `validateUserFacingName()` - name safety helpers
 
-Items are toggled with `w3-disabled` CSS class.
+`showPreviewChooser()` fetches preview SVG data for each candidate with:
 
-## Action Bar
+- `GET /api/puzzles/{name}/preview`
 
-When the editor is open, `renderActionBar()` builds and injects a horizontal toolbar into `#action-bar`. The bar is hidden on the home view. Buttons are grouped with `ab-group` / `ab-divider` elements and use Material Icons.
+It supports alphabetical and most-recent sorting plus pagination.
 
-**Common buttons (both modes):** Save, Undo, Redo, and two mode-toggle buttons (one active, one clickable).
+## Settings
 
-**Grid mode extras:** Rotate (`POST …/grid/rotate`), Generate (`POST …/grid/generate`), Stats. Generate is disabled unless the grid has an odd size ≥ 9.
+The settings UI is its own persistent panel rather than a modal dialog.
 
-**Puzzle mode extras:** Edit word, Fill order (`do_puzzle_fill_order()`), Stats.
+`settings.js` defines `SETTINGS_SCHEMA`, then renders:
 
-## Notifications And Dialogs
+- tab buttons in `#settings-tabs`
+- tab panels in `#settings-panels`
 
-A permanent message line and five permanent modals are declared in `index.html`.
+Current sections include:
 
-- **`#ml` — Message line** (`showMessageLine(text, level, timeoutMs)` / `clearMessageLine()`) — fixed-position strip shown below the action bar (or app bar if no action bar). `level` is `notice` (green) or `error` (red). Auto-dismisses after `MESSAGE_LINE_TIMEOUT_MS` (default 3 s, overridable via `/api/config`). Has a manual close button.
+- server host and port
+- database files
+- word list path
+- log level
+- message-line timeout
+- theme color
+- author metadata
 
-Three standard modals shown/hidden via `display:block/none`:
+Settings flow:
 
-- **`#mb` — Message box** (`messageBox(title, prompt, ok, okCallback, okLabel)`) — shows a message with OK/Cancel. OK can be a URL link or a callback.
-- **`#ib` — Input box** (`inputBox(title, label, value, onSubmit)`) — prompts for a text string; submits via form `onsubmit`.
-- **`#ch` — Chooser** (`showChooser` / `showPreviewChooser`) — scrollable list of items to pick from. `showPreviewChooser` fetches `GET /api/puzzles/{name}/preview` for each item, renders SVG thumbnails alongside each name.
-
-Two popup modals opened from the word editor:
-
-- **`#constraints-popup`** — opened by `doWordConstraints()`; shows a constraints table for the selected word (fetched from `GET …/words/{seq}/{dir}/constraints`).
-- **`#defs-popup`** — opened by `doWordDefinitions()`; shows dictionary definitions for the current answer text (fetched from `GET /api/words/{word}/definitions`). Only enabled when the answer field is fully filled.
-
-## SVG Rendering
-
-Both grid-only and puzzle SVGs are built client-side from API data.
-
-**Grid SVG** (`buildGridSvg(cells, n)`) — used in the preview chooser path:
-- `cells` is a flat bool array (`true` = black cell), row-major, 0-indexed
-- Calls `computeGridNumbers(cells, n)` to assign sequence numbers (standard crossword numbering rules)
-- Draws one `<rect>` per cell, small `<text>` for sequence numbers, bold outer border
-
-**Puzzle SVG** (`buildPuzzleSvg(puzzleData, editState = null)`):
-- `puzzleData.grid.cells` — flat bool array for black cells
-- `puzzleData.puzzle.cells` — object keyed by flat index, each entry has optional `number` and `letter`
-- Optional `editState` — `{cells, cursorIdx, text}` used to highlight the selected/editing word and draw a cursor indicator
-  - Word cells are tinted `#c8e6fa` (light blue)
-  - Cursor cell gets a bold blue inner border
-  - Letters from `editState.text` override `puzzleData` letters for word cells
-
-Both SVGs use `BOXSIZE = 32` pixels per cell.
-
-## Puzzle Editor
-
-Rendered by `renderPuzzleEditor()`, which calls `renderActionBar()` + `renderPuzzleEditorLhs()` + `renderPuzzleEditorRhs()`. The editor supports two sub-modes tracked via `puzzleData.mode`:
-
-- **Puzzle mode** — editing answers and clues; keyboard entry active
-- **Grid mode** — editing black cells; keyboard entry inactive
-
-### LHS content
-
-The LHS always shows the puzzle SVG inside `#puzzle-svg-container`, followed by a keyboard-hint strip (`kb-hints`). The hint text changes based on the current mode and whether a word or the word editor is active.
-
-### Grid-mode click handling
-
-- Converts click coordinates to `(row, col)` using `BOXSIZE`
-- Calls `PUT /api/puzzles/{wn}/grid/cells/{r}/{c}` to toggle the cell
-- Re-renders the shared puzzle SVG in place
-
-### Puzzle-mode click handling
-
-Single-click = select across word; double-click = select down word (280 ms timer via `CLICK_DELAY`). If the word editor is open, any click closes it without selecting a new word.
-
-`puzzleClickAt(event, direction)` → `findWordAtCell(r, c, direction)` → `selectWord(seq, direction, clickR, clickC)`
-
-`selectWord()` stores the selected word in `AppState.selectedWord`, positions the cursor (`_peCursorIdx`) at the clicked cell or first blank, and re-renders both panels.
-
-### RHS — tabbed sidebar
-
-`renderPuzzleEditorRhs()` renders a tab bar followed by the active tab's content. Tabs are driven by `AppState.sidebarTab`.
-
-**Grid mode tabs:**
-
-| Tab | Content |
-|---|---|
-| `grid` | Blank guidance panel |
-| `stats` | Stats panel (when loaded) |
-
-**Puzzle mode tabs:**
-
-| Tab | Content |
-|---|---|
-| `clues` | Clue lists (default) |
-| `word` | Word editor panel (when open) |
-
-Stats and Fill Order are not tab buttons in puzzle mode. The action bar's Stats and Fill Order buttons trigger `do_puzzle_stats()` / `do_puzzle_fill_order()`, which fetch data and set `AppState.sidebarTab` to `stats` / `fill-order`; `renderPuzzleEditorRhs()` renders the appropriate panel in the content area but does not add a clickable tab for it.
-
-Switching tabs is handled by `_switchSidebarTab(tab)`, which fetches data if needed before rendering.
-
-### Clue lists
-
-Two columns (Across / Down), each a clickable `<ul>`. Clicking the clue text calls `selectWord(seq, direction)`. An `edit` link calls `do_puzzle_edit_word(seq, direction)` which opens the word editor. The currently selected word is highlighted.
-
-## Direct Keyboard Entry (Puzzle mode)
-
-When no modal or word editor is open and Puzzle mode is active, `_peKeydown` handles keystrokes globally:
-
-| Key | Action |
-|---|---|
-| Letter (A–Z) | Write letter at cursor, advance cursor |
-| Space | Write blank at cursor, advance cursor |
-| Backspace | Clear current cell (if filled) or move cursor back and clear |
-| Delete | Clear current cell without moving cursor |
-| Arrow (along word direction) | Move cursor within word |
-| Arrow (perpendicular) | Switch to crossing word at current cell |
-| Tab / Shift+Tab | Cycle to next / previous word |
-| Escape | Commit pending text changes (`_peCommitWord`) and deselect word |
-
-Text changes are buffered in `selectedWord.currentText` and committed to the server via `PUT /api/puzzles/{wn}/words/{seq}/{dir}` (with `{text}` only) when the user moves to another word, opens the word editor, saves, or closes.
-
-## Word Editor Panel
-
-Rendered as the `word` sidebar tab. Opened by `openWordEditor(seq, direction)`, which fetches `GET /api/puzzles/{wn}/words/{seq}/{dir}` to load current text/clue. While open, `_peKeydown` is suspended and `_weKeydown` is active instead.
-
-The panel contains:
-
-- **Answer input** (`#we-text`) — monospace, uppercase, dots represent blanks; Enter triggers Suggest
-- **Clue input** (`#we-clue`) — free text; blur writes to `AppState.editingWord.clue`
-- **Suggest button** + **Constrained checkbox** — triggers `doWordSuggestFetch()`
-  - If "Constrained" is checked: `GET /api/puzzles/{wn}/words/{seq}/{dir}/suggestions?pattern=…` — returns `{word, score}[]` ranked by crossword-fitness
-  - If unchecked: `GET /api/words/suggestions?pattern=…` — returns plain string[]
-  - Results shown in a paginated `<ul>` (20 items per page); clicking a word fills `#we-text`
-  - Score bars visualize relative fitness when constrained suggestions are shown
-- **Constraints button** — `doWordConstraints()`: opens `#constraints-popup` with the constraints table for this word
-- **Definitions button** — `doWordDefinitions()`: opens `#defs-popup` with dictionary definitions; only enabled when the answer is fully filled with letters
-- **Apply button** — `doWordEditOK()`: pads/trims text to exact word length, calls `PUT /api/puzzles/{wn}/words/{seq}/{dir}` with `{text, clue}`, updates `puzzleData`, syncs `selectedWord.currentText`
-- **Cancel button / × button / Escape** — `closeWordEditor()`: discards pending word-input changes, restores `_peKeydown`
-
-## Fill Order Panel
-
-`do_puzzle_fill_order()` fetches `GET /api/puzzles/{wn}/fill-order` and switches to the `fill-order` tab. The panel shows a table of word slots ranked by how constrained they are, with columns: Slot, Pattern, Candidates, Reason. Clicking a row calls `_openWordFromFillOrder()` which selects that word and switches to the `word` tab.
-
-## Generate Grid
-
-Grid mode only. `do_puzzle_generate_grid()` calls `POST /api/puzzles/{wn}/grid/generate`. The Generate button is only enabled when the grid has an odd size ≥ 9 (`size >= 9 && size % 2 === 1`). The server may respond with a `notice` (no-op message) instead of updated grid data.
-
-## Export
-
-`do_export(format)` — format is one of five strings. If a named puzzle is open in the editor it is exported directly; otherwise a preview chooser lets the user pick one.
-
-`_downloadExport(name, format)` builds the endpoint URL from `endpointMap`, fetches it using raw `fetch()` (not `apiFetch`), checks `resp.ok`, then creates a temporary `<a>` with a `download` attribute to trigger a browser download.
-
-| Format arg | Endpoint | Filename | Label |
-|---|---|---|---|
-| `puz` | `acrosslite` | `acrosslite-{name}.txt` | Across Lite text |
-| `puzbin` | `puz` | `{name}.puz` | AcrossLite binary |
-| `xd` | `xd` | `{name}.xd` | xword xd |
-| `xml` | `xml` | `{name}.xml` | Crossword Compiler XML |
-| `nyt` | `nytimes` | `nytimes-{name}.pdf` | New York Times PDF |
-| `solver` | `solver-pdf` | `{name}-solver.pdf` | Solver PDF |
-
-## Import
-
-Three import functions share the same pattern: open a hidden `<input type="file">`, strip the file extension to pre-populate the puzzle name, prompt the user to confirm it, POST to the import endpoint, then open the imported puzzle in the editor.
-
-| Function | File type | `accept` | Endpoint | Request body |
-|---|---|---|---|---|
-| `do_puzzle_import()` | AcrossLite text | `.txt` | `POST /api/import/acrosslite` | `{name, content}` (UTF-8 text) |
-| `do_puzzle_import_puz()` | AcrossLite binary | `.puz` | `POST /api/import/puz` | `{name, content_b64}` (base64 via `btoa`) |
-| `do_puzzle_import_xd()` | Xword xd | `.xd` | `POST /api/import/xd` | `{name, content}` (UTF-8 text) |
-
-The `.puz` importer reads the file as an `ArrayBuffer` and base64-encodes it with `btoa(String.fromCharCode(...new Uint8Array(buf)))` before sending, because `.puz` is a binary format.
-
-## HTTP Communication
-
-All API calls go through `apiFetch(method, path, body)` — a thin wrapper around `fetch()` that:
-- Sets `Content-Type: application/json`
-- Parses JSON response
-
-Errors are detected by checking `data.error` in the response body. HTTP status codes are not checked (the exception is `_downloadExport`, which checks `resp.ok` directly).
+1. `do_settings()` -> `GET /api/settings`
+2. render controls from schema
+3. `do_settings_save()` -> `PUT /api/settings`
+4. show a restart notice if the response says `restart_required`
 
 ## Bootstrap
 
-```js
-document.addEventListener('DOMContentLoaded', async () => {
-    try {
-        const cfg = await (await fetch('/api/config')).json();
-        if (cfg.message_line_timeout_ms != null)
-            MESSAGE_LINE_TIMEOUT_MS = cfg.message_line_timeout_ms;
-    } catch (e) { /* use default */ }
+On `DOMContentLoaded`, `settings.js` performs the startup sequence:
 
-    positionMessageLine();
-    window.addEventListener('scroll', positionMessageLine, { passive: true });
-    window.addEventListener('resize', positionMessageLine);
-    showView('home');
-});
-```
+1. fetch `/api/config`
+2. override `MESSAGE_LINE_TIMEOUT_MS` when configured
+3. position the message line
+4. install scroll and resize listeners that keep the message line tucked beneath the visible top bar
+5. render `showView('home')`
 
-`positionMessageLine()` pins `#ml` just below the action bar (or app bar if the action bar is hidden) using `getBoundingClientRect`, and is re-called on scroll and resize.
+## Typical edit flow
 
-## Example: End-to-End Interaction Flow
+A representative interaction is "select a word, type letters directly on the grid, then move to another slot":
 
-Tracing **clicking a clue in the clue list** — one of the most complete flows in the app.
+1. User clicks a cell
+2. `handlePuzzleClick()` resolves the target word and calls `selectWord()`
+3. `_peKeydown` updates `selectedWord.draftText` locally
+4. The SVG is re-rendered with the draft letters and cursor highlight
+5. User tabs or clicks to another word
+6. `completeSelectedWordEdit()` sends the pending `{text, clue}` update if anything changed
+7. `AppState.puzzleData` is replaced with the server response
+8. The next word becomes selected and the sidebar/grid refresh
 
-### 1. User clicks a clue
-
-`renderClues()` renders each item as:
-
-```js
-`<a onclick="selectWord(${w.seq}, '${direction}');return false;">`
-```
-
-### 2. `selectWord(seq, direction)`
-
-Sets `AppState.selectedWord`, advances `_peCursorIdx` to the first blank cell, re-renders LHS (puzzle SVG with highlight) and RHS (clue lists with the selected item highlighted).
-
-No network call is made on selection; the puzzle data already contains the word's cells.
-
-### 3. User presses an arrow key or types a letter
-
-`_peKeydown` handles the keystroke. Letters accumulate in `selectedWord.currentText` (client-side only).
-
-### 4. User moves to a different word (Tab / click elsewhere)
-
-`_peCommitWord()` is called: if `currentText !== initialText`, sends `PUT /api/puzzles/{wn}/words/{seq}/{dir}` with `{text}`, updates `AppState.puzzleData`, re-renders the SVG to show the new letters.
-
-### Summary
-
-```
-click clue
-  → selectWord(seq, dir)
-    → AppState.selectedWord = { seq, dir, cells, initialText, currentText }
-    → renderPuzzleEditorLhs()  [SVG re-drawn with highlight]
-    → renderPuzzleEditorRhs()  [clue list re-rendered with selection]
-
-type letters
-  → _peKeydown → sw.currentText updated locally → renderPuzzleEditorLhs()
-
-Tab / click new word
-  → _peCommitWord()
-    → apiFetch PUT /api/puzzles/{wn}/words/{seq}/{dir}  { text }
-    ← updated puzzleData
-  → selectWord(new seq, new dir)
-```
+That "draft locally, settle centrally" pattern is the key frontend design choice in the current codebase.

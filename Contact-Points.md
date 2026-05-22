@@ -1,204 +1,233 @@
-# Frontend–Server Contact Points
+# Frontend-Server Contact Points
 
-All HTTP interactions go through `apiFetch(method, path, body?)` at [app.js:61](frontend/static/js/app.js#L61),
-which JSON-encodes the body and JSON-parses the response.
-Export downloads use a raw `fetch()` to stream a blob.
-No authentication — single-user mode; user id is hard-coded to 1 on the server.
+All JSON API interactions go through `apiFetch(method, path, body?)` in `frontend/static/js/ui.js`.
+It JSON-encodes request bodies, calls `fetch()`, and parses the JSON response body.
+Export downloads use raw `fetch()` because they return blobs rather than JSON.
+There is no authentication layer; the app is effectively single-user.
 
 ---
 
 ## Bootstrap
 
-On `DOMContentLoaded`, the app calls `GET /api/config` (raw `fetch()`) to read server-configured UI
-settings (currently `message_line_timeout_ms`). `showView('home')` runs unconditionally after.
+On `DOMContentLoaded`, the frontend:
+
+1. calls `GET /api/config` with raw `fetch()` to read UI config such as `message_line_timeout_ms`
+2. positions the message line
+3. renders `showView('home')`
 
 ---
 
-## Puzzles — lifecycle
+## Puzzles - lifecycle
 
 ### Opening a puzzle
 
-**Puzzle > Open** → `do_puzzle_open()`:
-1. `GET /api/puzzles` — lists all puzzle names; filters out `__wc__` entries before showing chooser
-2. `showPreviewChooser()` fires `GET /api/puzzles/{name}/preview` for each name **in parallel**
-3. User picks a name → `_openPuzzleInEditor(name)`:
-   - `POST /api/puzzles/{name}/open` → returns `{working_name}`
-   - `GET /api/puzzles/{working_name}` → full puzzle data, stored in `AppState.puzzleData`
+**Puzzle > Open** -> `do_puzzle_open()`:
+
+1. `GET /api/puzzles` lists puzzle names
+2. names starting with `__wc__` are filtered out
+3. `showPreviewChooser()` requests `GET /api/puzzles/{name}/preview` for each candidate
+4. user picks a name -> `_openPuzzleInEditor(name)`
+5. `POST /api/puzzles/{name}/open` returns `{working_name}`
+6. `GET /api/puzzles/{working_name}` loads full puzzle data into `AppState.puzzleData`
 
 ### Creating a new puzzle
 
-**Puzzle > New** → `do_puzzle_new()`:
-1. Prompts for grid size (must be an odd positive integer)
-2. Generates an internal name `__new__<random8>`
-3. `POST /api/puzzles` body `{name: "__new__…", size: n}` — creates the puzzle record
-4. Calls `_openPuzzleInEditor("__new__…")` (same 2-step open flow above)
-5. `AppState.puzzleName` is left `null` — the puzzle has no user-facing name yet
+**Puzzle > New** -> `do_puzzle_new()`:
+
+1. prompts for odd puzzle size
+2. optionally prompts for a palindromic comma-separated theme spec such as `7,5,5,7`
+3. generates an internal name `__new__<random8>`
+4. `POST /api/puzzles` body `{name: "__new__...", size}`
+5. opens the new puzzle through `_openPuzzleInEditor("__new__...")`
+6. leaves `AppState.puzzleName` as `null`
+7. stores the optional theme lengths in `AppState.puzzleThemeSpec`
 
 ### Saving
 
-**Puzzle > Save** → `do_puzzle_save()`:
-- Settles any in-flight word edit first
-- `POST /api/puzzles/{wn}/copy` body `{new_name: name}` — copies working copy to saved name
-- If no `AppState.puzzleName` yet, delegates to Save As
+**Puzzle > Save** -> `do_puzzle_save()`:
 
-**Puzzle > Save As** → `do_puzzle_save_as()`:
-- Prompts for name; rejects `__wc__` prefix; checks for duplicate names
-- `POST /api/puzzles/{wn}/copy` body `{new_name}` — same copy call
-- If this is the first save of a `__new__` puzzle: `AppState.puzzleName` is assigned and
-  `DELETE /api/puzzles/{__new__name}` cleans up the internal entry
+- settles any in-flight word edit first
+- `POST /api/puzzles/{wn}/copy` body `{new_name: name}`
+- if `AppState.puzzleName` is still `null`, delegates to Save As
+
+**Puzzle > Save As** -> `do_puzzle_save_as()`:
+
+- prompts for name
+- rejects the reserved `__wc__` prefix
+- checks for duplicate saved names
+- `POST /api/puzzles/{wn}/copy` body `{new_name}`
+- if this is the first save of a `__new__` puzzle, the old internal record is deleted
 
 ### Setting the title
 
-**Puzzle > Set Title** → `do_puzzle_title()`:
+**Puzzle > Edit title** -> `do_puzzle_title()`:
+
 1. `PUT /api/puzzles/{wn}/title` body `{title}`
-2. `GET /api/puzzles/{wn}` — refreshes `AppState.puzzleData` to pick up the new title
+2. `GET /api/puzzles/{wn}` refreshes `AppState.puzzleData`
 
 ### Renaming
 
-**Puzzle > Rename** → `do_puzzle_rename()`:
-1. Prompts for new name; rejects `__wc__` prefix; lists saved names to check for conflict
-2. `POST /api/puzzles/{name}/rename` body `{new_name}` — renames in place; updates `AppState`
+**Puzzle > Rename** -> `do_puzzle_rename()`:
+
+1. prompts for new name
+2. rejects the reserved `__wc__` prefix
+3. checks saved-name conflicts
+4. `POST /api/puzzles/{name}/rename` body `{new_name}`
 
 ### Closing
 
-**Puzzle > Close** → `do_puzzle_close()`:
-- Detects unsaved changes via `_hash(puzzleData.puzzle) !== puzzleSavedHash`; if dirty, shows confirm dialog
-- `_doPuzzleCloseConfirmed()`:
-  - `DELETE /api/puzzles/{wn}` — deletes the working copy
-  - If puzzle was never saved (`AppState.puzzleName` is `null`): also `DELETE /api/puzzles/{__new__name}`
-  - Returns to home view
+**Puzzle > Close** -> `do_puzzle_close()`:
+
+- detects unsaved changes with `_hash(puzzleData.puzzle) !== puzzleSavedHash`
+- on confirmation, `_doPuzzleCloseConfirmed()` deletes the working copy with `DELETE /api/puzzles/{wn}`
+- if the puzzle was never saved, it also deletes the original `__new__...` record
 
 ### Deleting
 
-**Puzzle > Delete** → `do_puzzle_delete()`:
-1. `GET /api/puzzles` (filters `__` prefixes)
-2. `showPreviewChooser()` — fetches previews in parallel; user picks a name
-3. Confirm dialog → `DELETE /api/puzzles/{name}`
-4. If the deleted puzzle is currently open, also runs `_doPuzzleCloseConfirmed()`
+**Puzzle > Delete** -> `do_puzzle_delete()`:
+
+1. `GET /api/puzzles`
+2. filters internal names
+3. opens `showPreviewChooser()`
+4. confirms
+5. `DELETE /api/puzzles/{name}`
 
 ### Importing
 
-Three import paths share the same UX pattern: trigger a hidden `<input type="file">`, pre-fill the puzzle name from the filename (extension stripped), prompt the user to confirm the name, post to the endpoint, then call `_openPuzzleInEditor(name)` on success.
+Each import flow uses a hidden file input, proposes a puzzle name from the filename, POSTs the parsed content, then opens the imported puzzle.
 
 | Menu item | Function | File | Endpoint | Body |
 |---|---|---|---|---|
-| Import > AcrossLite text | `do_puzzle_import()` | `.txt` | `POST /api/import/acrosslite` | `{name, content}` — UTF-8 text |
-| Import > AcrossLite binary | `do_puzzle_import_puz()` | `.puz` | `POST /api/import/puz` | `{name, content_b64}` — file read as `ArrayBuffer`, base64-encoded via `btoa` |
-| Import > xword xd… | `do_puzzle_import_xd()` | `.xd` | `POST /api/import/xd` | `{name, content}` — UTF-8 text |
+| Import > AcrossLite text | `do_puzzle_import()` | `.txt` | `POST /api/import/acrosslite` | `{name, content}` |
+| Import > AcrossLite binary | `do_puzzle_import_puz()` | `.puz` | `POST /api/import/puz` | `{name, content_b64}` |
+| Import > xword xd… | `do_puzzle_import_xd()` | `.xd` | `POST /api/import/xd` | `{name, content}` |
 
 ---
 
-## Puzzle — words
+## Puzzle - words
 
-### Selecting a word (live typing)
+### Selecting and typing
 
-Clicking a white cell in puzzle mode calls `selectWord(seq, dir)`, which stores
-`{seq, direction, cells, initialText, currentText}` in `AppState.selectedWord`.
-Keystrokes update `currentText` locally — **no API call on each keystroke**.
+Clicking a white cell in Puzzle mode ultimately calls `selectWord(...)`, which hydrates `AppState.selectedWord` with:
 
-When the user navigates away (clicks another word, presses Escape, triggers undo/save/mode-switch, etc.),
-`_peCommitWord()` fires if `currentText !== initialText`:
-- `PUT /api/puzzles/{wn}/words/{seq}/{dir}` body `{text}` — saves answer; returns full puzzle data
-  which replaces `AppState.puzzleData`
+- word identity
+- cells
+- original answer/clue
+- draft answer/clue
+- cursor position
+- `editorMode`
+
+Keystrokes update `draftText` locally. There is no API call on each keystroke.
+
+When the user navigates away or triggers an action that must settle changes, `completeSelectedWordEdit()` sends:
+
+- `PUT /api/puzzles/{wn}/words/{seq}/{dir}` body `{text, clue}`
+
+and replaces `AppState.puzzleData` with the response.
 
 ### Word editor
 
-Clicking an already-selected word (or the Edit toolbar button) opens the word editor panel.
+Clicking an already-selected word, using the toolbar button, or opening from fill order calls `openWordEditor(seq, dir)`.
+This does not fetch separate word data anymore; it reuses the current `selectedWord` model and switches `editorMode` to `word`.
 
-`openWordEditor(seq, dir)`:
-- `GET /api/puzzles/{wn}/words/{seq}/{dir}` → `{seq, direction, cells, answer, clue}`;
-  stored in `AppState.editingWord`
+**Apply** / Enter key -> `doWordEditOK()`:
 
-**OK button** / Enter key → `doWordEditOK()`:
-- `PUT /api/puzzles/{wn}/words/{seq}/{dir}` body `{text, clue}` — saves answer and clue together;
-  returns full puzzle data
+- delegates to `completeSelectedWordEdit({ editorMode: 'puzzle' })`
+- closes the editor on success
 
 ### Word suggestions
 
-The pattern is taken live from the answer text field (spaces → `.`).
+The pattern comes from the live answer field, with blanks mapped to `.`.
 
-- **Constrained** (default checkbox): `_fetchConstrainedSuggestions()` →
-  `GET /api/puzzles/{wn}/words/{seq}/{dir}/suggestions?pattern=`
-  Returns `[{word, score}]` ranked by crossing-letter compatibility; scores render as bar-chart sparklines.
-- **Unconstrained** (checkbox off): `_fetchPatternSuggestions()` →
-  `GET /api/words/suggestions?pattern=`
-  Returns a plain string list. No score bars.
+- constrained suggestions: `GET /api/puzzles/{wn}/words/{seq}/{dir}/suggestions?pattern=...`
+- unconstrained suggestions: `GET /api/words/suggestions?pattern=...`
 
-Results are paginated in the UI; clicking a suggestion copies it into the answer field.
+Constrained results may include scores and are shown with score bars.
 
 ### Constraints popup
 
-Constraints tab button → `doWordConstraints()`:
+`doWordConstraints()`:
+
 - `GET /api/puzzles/{wn}/words/{seq}/{dir}/constraints`
-- Returns `{pattern, crossers[]}` — rendered as a table of per-position crosser data in a popup
 
 ### Definitions popup
 
-Definitions tab button → `doWordDefinitions()`:
-- `GET /api/words/{word}/definitions` — uses the current text-field value as the word
-- Returns `{entries[]}` — rendered as POS groups in a popup
+`doWordDefinitions()`:
+
+- `GET /api/words/{word}/definitions`
 
 ---
 
-## Puzzle — grid mode
+## Puzzle - grid mode
 
-**Puzzle > Modify Grid** shows a confirmation dialog. `_switchToGridModeConfirmed()`:
-- Settles any pending word edit first
-- `POST /api/puzzles/{wn}/mode/grid` — switches working copy to grid-edit mode; returns updated data
+**Puzzle > Switch to Grid mode** confirms, then:
+
+- settles pending word edits
+- `POST /api/puzzles/{wn}/mode/grid`
 
 While in grid mode:
 
-| User action | Call | Notes |
-|---|---|---|
-| Click a cell | `PUT /api/puzzles/{wn}/grid/cells/{r}/{c}` | Toggles black/white; returns full data |
-| Rotate toolbar button | `POST /api/puzzles/{wn}/grid/rotate` | |
-| Generate toolbar button | `POST /api/puzzles/{wn}/grid/generate` | Button disabled while in flight |
-| Undo toolbar button | `POST /api/puzzles/{wn}/grid/undo` | |
-| Redo toolbar button | `POST /api/puzzles/{wn}/grid/redo` | |
+| User action | Call |
+|---|---|
+| Click a cell | `PUT /api/puzzles/{wn}/grid/cells/{r}/{c}` |
+| Rotate | `POST /api/puzzles/{wn}/grid/rotate` |
+| Generate | `POST /api/puzzles/{wn}/grid/generate` |
+| Undo | `POST /api/puzzles/{wn}/grid/undo` |
+| Redo | `POST /api/puzzles/{wn}/grid/redo` |
 
-After any grid-mode mutation `AppState.gridStructureChanged = true`; stats and fill-order panels
-auto-refresh if visible.
+If `AppState.puzzleThemeSpec` is set, Generate appends `?spec=` with the comma-joined theme lengths.
 
-**Puzzle > Return to Puzzle Mode** → `do_switch_to_puzzle_mode()`:
-- `POST /api/puzzles/{wn}/mode/puzzle` — recomputes entries; returns updated data
-- If `gridStructureChanged` was `true`, shows a notice about recomputed entries and cleared clues
+After any grid-structure mutation:
 
-Undo/Redo in puzzle mode (toolbar buttons):
-- Commits the selected word first via `_peCommitWord()`
-- `POST /api/puzzles/{wn}/undo` or `POST /api/puzzles/{wn}/redo`
+- `AppState.gridStructureChanged = true`
+- stats refresh if visible
+- fill order refreshes or reuses cache based on current filled letters
+
+**Puzzle > Switch to Puzzle mode** -> `do_switch_to_puzzle_mode()`:
+
+- `POST /api/puzzles/{wn}/mode/puzzle`
+- may show a notice about recomputed entries and cleared clues
+
+Puzzle-mode undo/redo uses:
+
+- `POST /api/puzzles/{wn}/undo`
+- `POST /api/puzzles/{wn}/redo`
 
 ---
 
-## Puzzle — stats and fill order
+## Puzzle - stats and fill order
 
-**Stats panel** → `do_puzzle_stats()`:
-- Settles any pending word edit, then `GET /api/puzzles/{wn}/stats`
-- Result cached in `AppState._statsData`; auto-refreshed (`_refreshPuzzleStatsIfVisible()`) after
-  every grid-mode mutation
+**Stats** -> `do_puzzle_stats()`:
 
-**Fill Order panel** → `do_puzzle_fill_order()`:
+- settles pending edits
+- `GET /api/puzzles/{wn}/stats`
+- caches the result in `AppState._statsData`
+
+**Fill order** -> `do_puzzle_fill_order()`:
+
+- settles pending edits
 - `GET /api/puzzles/{wn}/fill-order`
-- Result cached in `AppState._fillOrderData`; auto-refreshed after every grid-mode mutation
-- Clicking a row in the fill-order table opens the word editor for that slot
+- caches by current cell-letter snapshot in `AppState._fillOrderCache`
+- clicking a row opens the word editor for that slot
 
 ---
 
 ## Export
 
-**Export > …** → `do_export(format)`:
-- If a puzzle is open **and** saved (`AppState.puzzleName` set): uses that name directly
-- Otherwise: `GET /api/puzzles` + preview chooser to let the user pick a puzzle
+**Export > ...** -> `do_export(format)`:
 
-`_downloadExport(name, format)` uses raw `fetch()` (bypasses `apiFetch`) to receive a binary blob:
+- exports the currently open named puzzle directly, or
+- uses `GET /api/puzzles` plus `showPreviewChooser()` to pick one
+
+`_downloadExport(name, format)` uses raw `fetch()` to download a blob.
 
 | Menu item | format arg | API path | Downloaded as |
 |---|---|---|---|
-| Export > AcrossLite text | `puz` | `GET /api/export/puzzles/{name}/acrosslite` | `acrosslite-{name}.txt` |
+| Export > AcrossLite text | `puz` | `GET /api/export/puzzles/{name}/acrosslite` | `{name}.txt` |
 | Export > AcrossLite binary | `puzbin` | `GET /api/export/puzzles/{name}/puz` | `{name}.puz` |
 | Export > xword xd | `xd` | `GET /api/export/puzzles/{name}/xd` | `{name}.xd` |
 | Export > Crossword Compiler | `xml` | `GET /api/export/puzzles/{name}/xml` | `{name}.xml` |
 | Export > New York Times | `nyt` | `GET /api/export/puzzles/{name}/nytimes` | `nytimes-{name}.pdf` |
 | Export > Solver PDF | `solver` | `GET /api/export/puzzles/{name}/solver-pdf` | `{name}-solver.pdf` |
+| Export > Solved PDF | `solved` | `GET /api/export/puzzles/{name}/solved-pdf` | `{name}-solved.pdf` |
 
-The blob is downloaded via a temporary `<a download>` element injected into and removed from the DOM.
-`GET /api/export/puzzles/{name}/json` exists on the server but is not wired to a menu item.
