@@ -477,7 +477,7 @@ Current format map:
 | `xml` | `xml` | `{name}.xml` |
 | `nyt` | `nytimes` | `nytimes-{name}.pdf` |
 | `solver` | `solver-pdf` | `{name}-solver.pdf` |
-| `solved` | `solved-pdf` | `{name}-solved.pdf` |
+| `solved` | `solved-pdf` | `{name}-solution.pdf` |
 
 Downloads use raw `fetch()`, convert the response to a `Blob`, create a temporary object URL, and trigger a synthetic `<a download>`.
 

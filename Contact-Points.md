@@ -229,5 +229,5 @@ Puzzle-mode undo/redo uses:
 | Export > Crossword Compiler | `xml` | `GET /api/export/puzzles/{name}/xml` | `{name}.xml` |
 | Export > New York Times | `nyt` | `GET /api/export/puzzles/{name}/nytimes` | `nytimes-{name}.pdf` |
 | Export > Solver PDF | `solver` | `GET /api/export/puzzles/{name}/solver-pdf` | `{name}-solver.pdf` |
-| Export > Solved PDF | `solved` | `GET /api/export/puzzles/{name}/solved-pdf` | `{name}-solved.pdf` |
+| Export > Solution PDF | `solved` | `GET /api/export/puzzles/{name}/solved-pdf` | `{name}-solution.pdf` |
 

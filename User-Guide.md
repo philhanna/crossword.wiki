@@ -4,7 +4,7 @@ _**Crossword Composer**_ lets you build a crossword puzzle from scratch in a bro
 * Design the grid - toggle black cells, keep the grid symmetric, rotate 90 degrees, or auto-generate a legal pattern.
 * Fill the puzzle - type answers directly into the grid or use the word editor with ranked suggestions filtered by crossing letters.
 * Write the clues - enter clues in the word editor; they appear in the clue lists in real time.
-* Export - download the finished puzzle as an Across Lite `.txt`, Crossword Compiler XML, NYT submission PDF, solver PDF, or solved PDF.
+* Export - download the finished puzzle as an Across Lite `.txt`, Crossword Compiler XML, NYT submission PDF, solver PDF, or solution PDF.
 * Import - bring in an existing puzzle from an Across Lite text file, an AcrossLite binary `.puz` file, or an xword `.xd` file.
 
 All edits are written to a working copy so you do not lose in-progress changes mid-session. The **Save** command promotes the working copy to your named puzzle.
