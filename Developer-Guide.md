@@ -5,7 +5,7 @@
 | Layer | What it is |
 |---|---|
 | **Frontend** | Plain-JS single-page app (`index.html` plus `state.js`, `ui.js`, `svg.js`, `word-editor.js`, `puzzle-editor.js`, `settings.js`) |
-| **HTTP server** | Python `BaseHTTPRequestHandler` with a regex router; no Flask |
+| **HTTP server** | FastAPI app served by uvicorn; self-documenting at `/docs` |
 | **Use cases** | `PuzzleUseCases`, `WordUseCases`, `ExportUseCases` - pure Python |
 | **Domain** | `Grid`, `Puzzle`, `Word` - no framework dependencies |
 | **Persistence** | PostgreSQL (preferred) or SQLite; swapped via config |
