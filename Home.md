@@ -14,9 +14,10 @@ Crossword Composer lets you build a crossword puzzle from scratch in a browser:
 1. **Design the grid** - toggle black cells, keep the grid symmetric, rotate 90 degrees, or auto-generate a legal pattern.
 2. **Fill the puzzle** - type answers directly into the grid or use the word editor with ranked suggestions filtered by crossing letters.
 3. **Write the clues** - enter clues in the word editor; they appear in the clue lists in real time.
-4. **Export** - download the finished puzzle as an Across Lite `.txt`, Crossword Compiler XML, NYT submission PDF, solver PDF, or solution PDF.
+4. **Export** - download the finished puzzle as an Across Lite `.txt` or `.puz`, ipuz, xword xd, Crossword Compiler XML, NYT submission PDF, solver PDF, or solution PDF.
+5. **Keep track** - the dashboard collects every puzzle you own, grouped by how far along it is, from first draft through submission to publication.
 
-All edits are stored in a working copy so you do not lose in-progress changes mid-session. The **Save** command promotes that working copy to your named puzzle.
+All edits are stored in a working copy so you do not lose in-progress changes mid-session. The **Save** command promotes that working copy to your named puzzle, and keeps a full copy of it in the puzzle's history so you can go back to it later.
 
 ---
 
@@ -25,6 +26,7 @@ All edits are stored in a working copy so you do not lose in-progress changes mi
 ### For users
 
 - [[User-Guide]] - how to create, edit, and export puzzles
+- [[userguide-using-the-dashboard|Using the dashboard]] - the screen you start on
 - [[Installation]] - how to install the application
 - [[Configuration]] - `config.yaml` reference
 - [[Running-the-Server]] - how to start the application server

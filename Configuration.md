@@ -52,11 +52,15 @@ word_file: samples/words.txt
 # log_level: one of CRITICAL, ERROR, WARNING, INFO, DEBUG, NOTSET
 log_level: INFO
 
-# How many milliseconds notification messages remain visible (default: 3000)
-message_line_timeout_ms: 3000
+# How many milliseconds notification messages remain visible (default: 2000)
+message_line_timeout_ms: 2000
 
 # Optional base color for the frontend theme; the app derives related colors automatically
 #theme_color: "#004953"
+
+# definition_provider: which dictionary the Definitions popup looks words up in.
+#                      One of wiktionary (default) or dictionaryapi
+definition_provider: wiktionary
 
 # NYTimes submission: author info printed on the grid page
 #author_name: Your Name
@@ -65,6 +69,21 @@ message_line_timeout_ms: 3000
 ```
 
 `host`, `port`, and `dbfile` are required — the server will not start without them.
+
+Every other key is optional and falls back to a built-in default. The two that
+are easy to get wrong:
+
+- `message_line_timeout_ms` defaults to **2000**, not 3000.
+- `definition_provider` chooses the source used by the **Definitions** button in
+  the word editor. `wiktionary` is the default; `dictionaryapi` uses the
+  Dictionary API instead.
+
+All of these can also be edited from the running application through the
+**Settings** gear in the top bar, which reads and writes this same file.
+Most changes need a server restart before they take effect: `host`, `port`,
+`log_level`, `dbfile`, `xdfile`, `word_file`, `theme_color` and
+`definition_provider`. The settings panel tells you when a restart is needed.
+Only `message_line_timeout_ms` and the three author fields apply immediately.
 
 ### Bundled sample data
 

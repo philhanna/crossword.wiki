@@ -9,6 +9,7 @@ The frontend is a plain-JavaScript single-page application. There is no framewor
 - `frontend/static/js/ui.js` - generic UI helpers, modal helpers, chooser previews, menu state, and top-level view switching
 - `frontend/static/js/svg.js` - client-side SVG rendering for grids and puzzles
 - `frontend/static/js/word-editor.js` - selection state, click handling, keyboard editing, and the word-editor sidebar
+- `frontend/static/js/dashboard.js` - the dashboard landing view: summary cards, the tabbed puzzle table, the change-state dialog, and the save-history popup
 - `frontend/static/js/puzzle-editor.js` - editor rendering, clue/stats/fill-order panels, grid operations, puzzle CRUD, import, and export
 - `frontend/static/js/settings.js` - settings panel schema, rendering, save flow, and bootstrap
 - `frontend/static/css/style.css` - core styles
@@ -20,8 +21,9 @@ The scripts are loaded in dependency order at the bottom of `index.html`:
 2. `ui.js`
 3. `svg.js`
 4. `word-editor.js`
-5. `puzzle-editor.js`
-6. `settings.js`
+5. `dashboard.js`
+6. `puzzle-editor.js`
+7. `settings.js`
 
 Because these are plain script tags rather than ES modules, functions are shared through the global scope. Ordering matters.
 
@@ -29,11 +31,11 @@ Because these are plain script tags rather than ES modules, functions are shared
 
 `index.html` defines five persistent UI regions:
 
-- App bar - brand, puzzle info strip, Puzzle/Import/Export menus, Settings button, Help link
+- App bar - brand, puzzle info strip, Dashboard link, Puzzle/Import/Export menus, Settings gear, Help link
 - Action bar (`#action-bar`) - injected by JS while a puzzle is open
 - Message line (`#ml`) - notification strip positioned just below the visible top bar
-- Workspace (`#workspace`) - left-hand grid pane `#lhs` and right-hand sidebar pane `#rhs`
-- Permanent dialogs - constraints popup, definitions popup, message box, input box, chooser, settings panel
+- Workspace (`#workspace`) - left-hand grid pane `#lhs` and right-hand sidebar pane `#rhs`; it gains the `workspace--full` class on the dashboard, which uses the full width
+- Permanent dialogs - constraints popup, definitions popup, message box, input box, chooser, change-state dialog, history popup, settings panel
 
 The application swaps the contents of `#lhs` and `#rhs` on view changes. Dialog shells remain mounted all the time and are shown or hidden with `display`.
 
@@ -58,8 +60,13 @@ const AppState = {
     fillOrderLoading: false,
     gridStructureChanged: false,
     puzzleThemeSpec: null,
+    statsSubTab: 'slots',
 };
 ```
+
+The dashboard keeps its own state separately, in `DashboardState` from
+`dashboard.js`: the rows last fetched from `GET /api/dashboard`, the active
+tab, and the current sort column and direction.
 
 Important fields:
 
@@ -69,6 +76,7 @@ Important fields:
 - `selectedWord` tracks both grid selection and word-editor draft state
 - `_fillOrderCache` is a `Map` keyed by the current filled-cell snapshot so fill-order results can be reused safely
 - `puzzleThemeSpec` stores optional theme-word lengths entered during new-puzzle creation and is passed to grid generation
+- `statsSubTab` selects which half of the Stats panel is showing, `slots` or `words`
 
 Dirty checking uses `_hash(JSON.stringify(...))`, a djb2-style checksum over `AppState.puzzleData.puzzle`.
 
@@ -76,13 +84,21 @@ Dirty checking uses `_hash(JSON.stringify(...))`, a djb2-style checksum over `Ap
 
 The app has two top-level views:
 
-- `home`
+- `dashboard`
 - `editor`
 
-`showView(view)` in `ui.js` drives transitions. It updates `AppState.view`, refreshes menu enablement, clears `#lhs` and `#rhs`, and renders either:
+`showView(view)` in `ui.js` drives transitions. It first normalizes `home` to
+`dashboard` - `home` survives only as an alias for callers that predate the
+dashboard, including the initial value of `AppState.view` - then updates
+`AppState.view`, refreshes menu enablement, toggles `workspace--full`, clears
+`#lhs` and `#rhs`, and renders either:
 
-- `renderHome()` for the landing screen
+- `renderDashboard()` for the landing screen
 - `renderPuzzleEditor()` for the active puzzle
+
+There is no `renderHome()`. The old welcome screen was replaced by the
+dashboard; the only surviving trace is the `home-welcome` CSS class, reused for
+the dashboard's error message and for the unknown-view fallback.
 
 There is no separate top-level grid-editor view. Grid mode and Puzzle mode are sub-modes inside the `editor` view, derived from `AppState.puzzleData.mode`.
 
@@ -92,13 +108,18 @@ There is no separate top-level grid-editor view. Grid mode and Puzzle mode are s
 
 Current rules:
 
-- `Puzzle > New`, `Open`, and all `Import` entries are enabled only on `home`
-- `Puzzle > Save`, `Save as`, and `Close` are enabled only in `editor`
+- `Puzzle > New`, `Open`, and the `Import` entries are enabled only on the dashboard
+- `Puzzle > Save`, `Save as` are enabled only in `editor`
+- `Puzzle > Close` additionally requires the word editor to be closed
 - `Puzzle > Rename` requires an open puzzle with a user-facing name
 - `Puzzle > Delete` is always enabled
 - `Puzzle > Edit title` and `Switch to Grid mode` require Puzzle mode
 - `Puzzle > Switch to Puzzle mode` requires Grid mode
 - Export entries are always enabled
+
+Note that `updateMenu()` only toggles the menu entries it names explicitly.
+The ipuz and Crossword Compiler import entries and the ipuz and Solution PDF
+export entries are not in that list, so they stay enabled in every view.
 
 The app bar center strip is rendered by `updateAppBarPuzzleInfo()`. In the editor it shows:
 
@@ -129,20 +150,31 @@ Puzzle-mode actions:
 - Edit word
 - Fill order
 - Stats
+- Clear and Delete, in a right-aligned group of their own
 
 Behavior details:
 
 - `Generate` is enabled only for odd grid sizes `>= 9`
 - `Close` is disabled while the word editor is open
 - `Fill order` is temporarily disabled while a fill-order request is in flight
+- `Clear` empties every unlocked answer through `POST /api/puzzles/{wn}/clear`, after confirming and reporting how many locked words it will skip
+- `Delete` deletes the open puzzle and returns to the dashboard
+- The `Grid Mode` toggle is disabled, with an explanatory tooltip, while any word is locked
 - Undo/redo availability comes from server flags on `puzzleData`
 
-## Home and editor layout
+## Dashboard and editor layout
 
-Home view:
+Dashboard view:
 
-- `#lhs` shows a simple welcome prompt
-- `#rhs` is empty
+- `#lhs` holds the whole dashboard: four summary cards above a tabbed,
+  sortable table of every puzzle
+- `#rhs` is emptied, and `#workspace` gets `workspace--full` so the dashboard
+  spans the window
+- one `GET /api/dashboard` call supplies everything; tab switches and column
+  sorts re-render from `DashboardState` without refetching
+- clicking a name or title opens that puzzle directly, with no chooser
+- the per-row state dropdown opens the change-state dialog, and right-clicking
+  a row opens a context menu with **Show history**
 
 Editor view:
 
@@ -190,6 +222,8 @@ The modern frontend no longer uses a separate `editingWord` object. Instead, `se
     draftText,
     originalClue,
     draftClue,
+    originalLocked,
+    draftLocked,
     cursorIdx,
     editorMode, // 'puzzle' or 'word'
 }
@@ -256,6 +290,7 @@ This helper is reused before:
 
 `renderWordEditorPanel()` builds:
 
+- lock checkbox `#we-locked`
 - answer input `#we-text`
 - clue input `#we-clue`
 - constrained/unconstrained suggestion controls
@@ -265,7 +300,13 @@ This helper is reused before:
 
 Key points:
 
-- answer input displays blanks as `.`
+- **Lock word** sets `draftLocked`, and the flag rides along with `text` and
+  `clue` on the shared commit path. While a word is locked its answer input,
+  Suggest button, Constraints button and Definitions button are all disabled,
+  a padlock is drawn inside the answer field, and the word's cells render pale
+  yellow in the grid SVG
+- answer input displays blanks as `.` and has no length cap, so a full regular
+  expression can be typed in as a search pattern
 - clue changes live in `draftClue`
 - `Apply` calls `doWordEditOK()`, which saves through the shared commit path
 - `Cancel` calls `closeWordEditor()`, which restores `draftText` and `draftClue` from the original values and returns to clue view
@@ -323,14 +364,14 @@ In Grid mode the default sidebar tab is `grid`, rendered by `renderGridModePanel
 
 - `GET /api/puzzles/{wn}/stats`
 
-`renderStatsPanel()` displays:
+`renderStatsPanel()` displays four summary cards - overall validity, grid size,
+word count, black-cell count - plus any validation errors, and then one of two
+sub-tabs selected by `AppState.statsSubTab` and switched with
+`setStatsSubTab()`:
 
-- overall validity
-- grid size
-- word count
-- black-cell count
-- validation errors
-- word-length table
+- **Slots** - the word-length table, across and down
+- **Words** - the fully filled answers of three letters or more, grouped by
+  length; clicking one opens it in the word editor
 
 ### Fill order
 
@@ -453,13 +494,20 @@ then fetches the fresh puzzle state and re-renders the left pane.
 
 ### Import
 
-Imports are available only from the home screen. Each flow uses a hidden file input, prompts for a puzzle name, sends the payload, and then opens the imported puzzle.
+Each flow uses a hidden file input, proposes a puzzle name from the filename,
+sends the payload, and then opens the imported puzzle.
 
 Endpoints:
 
 - AcrossLite text: `POST /api/import/acrosslite` with `{name, content}`
 - `.puz`: `POST /api/import/puz` with `{name, content_b64}`
+- ipuz: `POST /api/import/ipuz` with `{name, content}`
 - `xd`: `POST /api/import/xd` with `{name, content}`
+- Crossword Compiler XML: `POST /api/import/ccxml` with `{name, content}`
+
+`updateMenu()` enables the AcrossLite text, AcrossLite binary and xd entries
+only on the dashboard; the ipuz and Crossword Compiler entries are never
+disabled.
 
 Binary `.puz` files are read as an `ArrayBuffer` and base64-encoded before upload.
 
@@ -473,11 +521,15 @@ Current format map:
 |---|---|---|
 | `puz` | `acrosslite` | `{name}.txt` |
 | `puzbin` | `puz` | `{name}.puz` |
+| `ipuz` | `ipuz` | `{name}.ipuz` |
 | `xd` | `xd` | `{name}.xd` |
 | `xml` | `xml` | `{name}.xml` |
-| `nyt` | `nytimes` | `nytimes-{name}.pdf` |
-| `solver` | `solver-pdf` | `{name}-solver.pdf` |
+| `nyt` | `nytimes` | `nytimes_{name}.pdf` |
+| `solver` | `solver-pdf` | `{name}.pdf` |
 | `solved` | `solved-pdf` | `{name}-solution.pdf` |
+
+Those filenames are only fallbacks: if the response carries a
+`Content-Disposition` header, the name in it wins.
 
 Downloads use raw `fetch()`, convert the response to a `Blob`, create a temporary object URL, and trigger a synthetic `<a download>`.
 
@@ -514,6 +566,7 @@ Current sections include:
 - log level
 - message-line timeout
 - theme color
+- definition provider (`wiktionary` or `dictionaryapi`)
 - author metadata
 
 Settings flow:
@@ -531,7 +584,7 @@ On `DOMContentLoaded`, `settings.js` performs the startup sequence:
 2. override `MESSAGE_LINE_TIMEOUT_MS` when configured
 3. position the message line
 4. install scroll and resize listeners that keep the message line tucked beneath the visible top bar
-5. render `showView('home')`
+5. render `showView('home')`, which resolves to the dashboard
 
 ## Typical edit flow
 

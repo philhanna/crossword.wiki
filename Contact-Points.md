@@ -13,7 +13,60 @@ On `DOMContentLoaded`, the frontend:
 
 1. calls `GET /api/config` with raw `fetch()` to read UI config such as `message_line_timeout_ms`
 2. positions the message line
-3. renders `showView('home')`
+3. renders `showView('home')`, which is an alias for the dashboard
+
+---
+
+## Dashboard
+
+The dashboard is the landing view. It loads everything it needs in a single
+round-trip and caches the rows in `DashboardState`, so switching tabs and
+sorting columns happen client-side with no further calls.
+
+### Loading
+
+`renderDashboard()`:
+
+- `GET /api/dashboard` returns one row per real puzzle (working copies
+  excluded), most recently modified first, each carrying `name`, `title`,
+  `state`, `publisher`, `date_submitted`, `date_published`, `modified`,
+  `size`, `word_count`, `top_lengths` and `fill_pct`
+
+### Opening a puzzle
+
+Clicking a puzzle name or title calls `_dashOpenPuzzle(name)`, which goes
+straight to `_openPuzzleInEditor(name)` - the same two calls used by
+**Puzzle > Open** (see below). There is no chooser step.
+
+### Changing lifecycle state
+
+Changing a row's state dropdown opens the change-state dialog, and OK calls
+`_dashSubmitState()`:
+
+- `PUT /api/puzzles/{name}/state` body `{state}` plus, for `submitted`,
+  `{publisher, date_submitted}`, or for `published`, `{publisher?,
+  date_published}`
+
+`publisher` is required when moving to `submitted`; the frontend checks this
+before sending, matching the backend rule. On success the dashboard reloads.
+On failure the dropdown reverts to the stored state.
+
+### Save history and restore
+
+Right-clicking a card row or table row opens a context menu with **Show
+history** -> `_dashShowHistory(name)`:
+
+- `GET /api/puzzles/{name}/state/history` returns every row, each with
+  `state`, `publisher`, `comment`, `changed_at` and a `has_content` flag
+
+Rows whose `has_content` is true, other than the most recent, offer a
+**Restore** button -> `_dashRestorePuzzle()`:
+
+- `POST /api/puzzles/{name}/state/history/{history_id}/restore` returns
+  `{working_name}`, which is opened with `_openWorkingCopyInEditor()`
+
+Restoring does not overwrite anything. The current version stays untouched
+until the user explicitly saves.
 
 ---
 
@@ -44,18 +97,25 @@ On `DOMContentLoaded`, the frontend:
 
 ### Saving
 
+Every save writes a comment as well as the puzzle, because the backend records
+a full content snapshot in `puzzle_state_history` on each one.
+
 **Puzzle > Save** -> `do_puzzle_save()`:
 
-- settles any in-flight word edit first
-- `POST /api/puzzles/{wn}/copy` body `{new_name: name}`
 - if `AppState.puzzleName` is still `null`, delegates to Save As
+- compares `_hash(puzzleData.puzzle)` against `AppState.puzzleSavedHash`; if
+  nothing changed it returns without prompting and without any API call,
+  because `copy_puzzle` rejects an empty comment
+- otherwise prompts "What changed?" and then settles any in-flight word edit
+- `POST /api/puzzles/{wn}/copy` body `{new_name: name, comment}`
 
 **Puzzle > Save As** -> `do_puzzle_save_as()`:
 
-- prompts for name
+- prompts once for both the new name and the "What changed?" comment
 - rejects the reserved `__wc__` prefix
-- checks for duplicate saved names
-- `POST /api/puzzles/{wn}/copy` body `{new_name}`
+- settles any in-flight word edit, then checks for duplicate saved names and
+  confirms before overwriting
+- `POST /api/puzzles/{wn}/copy` body `{new_name, comment}`
 - if this is the first save of a `__new__` puzzle, the old internal record is deleted
 
 ### Setting the title
@@ -100,7 +160,9 @@ Each import flow uses a hidden file input, proposes a puzzle name from the filen
 |---|---|---|---|---|
 | Import > AcrossLite text | `do_puzzle_import()` | `.txt` | `POST /api/import/acrosslite` | `{name, content}` |
 | Import > AcrossLite binary | `do_puzzle_import_puz()` | `.puz` | `POST /api/import/puz` | `{name, content_b64}` |
+| Import > ipuz… | `do_puzzle_import_ipuz()` | `.ipuz`, `.json` | `POST /api/import/ipuz` | `{name, content}` |
 | Import > xword xd… | `do_puzzle_import_xd()` | `.xd` | `POST /api/import/xd` | `{name, content}` |
+| Import > Crossword Compiler | `do_puzzle_import_ccxml()` | `.xml` | `POST /api/import/ccxml` | `{name, content}` |
 
 ---
 
@@ -121,9 +183,14 @@ Keystrokes update `draftText` locally. There is no API call on each keystroke.
 
 When the user navigates away or triggers an action that must settle changes, `completeSelectedWordEdit()` sends:
 
-- `PUT /api/puzzles/{wn}/words/{seq}/{dir}` body `{text, clue}`
+- `PUT /api/puzzles/{wn}/words/{seq}/{dir}` body `{text, clue, locked}`
 
 and replaces `AppState.puzzleData` with the response.
+
+`locked` comes from `selectedWord.draftLocked`, set by the **Lock word**
+checkbox in the word editor. A locked word's answer is protected: its input is
+disabled, Suggest and Constraints are disabled, **Clear** skips it, and Grid
+mode cannot be entered at all until every word is unlocked.
 
 ### Word editor
 
@@ -193,6 +260,17 @@ Puzzle-mode undo/redo uses:
 - `POST /api/puzzles/{wn}/undo`
 - `POST /api/puzzles/{wn}/redo`
 
+### Clearing the fill
+
+**Clear** in the Puzzle-mode action bar -> `do_puzzle_clear()`:
+
+- counts locked words and warns how many words will actually be cleared
+- on confirmation, `POST /api/puzzles/{wn}/clear`
+- locked words keep their answers; everything else is emptied
+
+**Delete** in the Puzzle-mode action bar -> `do_puzzle_delete_current()`
+deletes the puzzle currently open and returns to the dashboard.
+
 ---
 
 ## Puzzle - stats and fill order
@@ -225,9 +303,13 @@ Puzzle-mode undo/redo uses:
 |---|---|---|---|
 | Export > AcrossLite text | `puz` | `GET /api/export/puzzles/{name}/acrosslite` | `{name}.txt` |
 | Export > AcrossLite binary | `puzbin` | `GET /api/export/puzzles/{name}/puz` | `{name}.puz` |
+| Export > ipuz | `ipuz` | `GET /api/export/puzzles/{name}/ipuz` | `{name}.ipuz` |
 | Export > xword xd | `xd` | `GET /api/export/puzzles/{name}/xd` | `{name}.xd` |
 | Export > Crossword Compiler | `xml` | `GET /api/export/puzzles/{name}/xml` | `{name}.xml` |
-| Export > New York Times | `nyt` | `GET /api/export/puzzles/{name}/nytimes` | `nytimes-{name}.pdf` |
-| Export > Solver PDF | `solver` | `GET /api/export/puzzles/{name}/solver-pdf` | `{name}-solver.pdf` |
+| Export > New York Times | `nyt` | `GET /api/export/puzzles/{name}/nytimes` | `nytimes_{name}.pdf` |
+| Export > Solver PDF | `solver` | `GET /api/export/puzzles/{name}/solver-pdf` | `{name}.pdf` |
 | Export > Solution PDF | `solved` | `GET /api/export/puzzles/{name}/solved-pdf` | `{name}-solution.pdf` |
+
+The filenames above are fallbacks. `_downloadExport()` prefers the name in the
+response's `Content-Disposition` header when the server sends one.
 
