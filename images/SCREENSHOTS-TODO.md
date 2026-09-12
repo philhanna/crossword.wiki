@@ -13,7 +13,7 @@ gained **Close** in both modes plus **Clear** and **Delete** in Puzzle mode.
 
 | File | What it should show |
 |------|---------------------|
-|  | All done |
+| (All done) | |
 
 ## Existing captures that are out of date
 
