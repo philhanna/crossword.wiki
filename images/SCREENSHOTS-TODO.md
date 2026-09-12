@@ -19,7 +19,6 @@ gained **Close** in both modes plus **Clear** and **Delete** in Puzzle mode.
 
 | File | Also wrong because |
 |------|--------------------|
-| `GridStats.png` | no Slots/Words sub-tabs |
 | `PuzzleValidity.png` | no Slots/Words sub-tabs |
 | `Constraints.png` | word panel has no Lock row |
 | `EnterClues.png` | word panel has no Lock row |
