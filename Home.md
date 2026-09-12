@@ -26,7 +26,7 @@ All edits are stored in a working copy so you do not lose in-progress changes mi
 ### For users
 
 - [[User-Guide]] - how to create, edit, and export puzzles
-- [[userguide-using-the-dashboard|Using the dashboard]] - the screen you start on
+- [[Using the dashboard|userguide-using-the-dashboard]] - the screen you start on
 - [[Installation]] - how to install the application
 - [[Configuration]] - `config.yaml` reference
 - [[Running-the-Server]] - how to start the application server
