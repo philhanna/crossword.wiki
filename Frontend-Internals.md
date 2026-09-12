@@ -12,8 +12,14 @@ The frontend is a plain-JavaScript single-page application. There is no framewor
 - `frontend/static/js/dashboard.js` - the dashboard landing view: summary cards, the tabbed puzzle table, the change-state dialog, and the save-history popup
 - `frontend/static/js/puzzle-editor.js` - editor rendering, clue/stats/fill-order panels, grid operations, puzzle CRUD, import, and export
 - `frontend/static/js/settings.js` - settings panel schema, rendering, save flow, and bootstrap
-- `frontend/static/css/style.css` - core styles
-- `frontend/static/css/theme.css` - theme variables and visual overrides
+- `frontend/static/css/style.css` - core styles, and the only stylesheet on disk
+
+`index.html` links a second stylesheet, `/static/css/theme.css`, which is not a
+file. The server generates it on each request from the configured
+`theme_color`: a `:root` block of five custom properties (`--c-primary`,
+`--c-primary-dk`, `--c-appbar-bg`, `--c-appbar-text`, `--c-sidebar-bg`) derived
+from that one base color, or an empty response when no color is set. See
+`get_theme_css` in `crossword/http_server/static_routes.py`.
 
 The scripts are loaded in dependency order at the bottom of `index.html`:
 
@@ -323,9 +329,15 @@ Keyboard behavior in `_weKeydown` mirrors the grid editor closely enough to keep
 Suggestions can come from two endpoints:
 
 - constrained: `GET /api/puzzles/{wn}/words/{seq}/{dir}/suggestions?pattern=...`
-- unconstrained: `GET /api/words/suggestions?pattern=...`
+- unconstrained: `GET /api/words/suggestions?pattern=...&puzzle={wn}&seq={seq}&direction={dir}`
 
 The constrained endpoint may return scored suggestions; the UI renders score bars and paginates results in pages of 5.
+
+`_fetchPatternSuggestions()` appends the puzzle, sequence and direction whenever
+a word is selected, so the unconstrained endpoint still scopes results to the
+slot's length and still drops candidates that duplicate a complete answer
+elsewhere in the grid. Unchecking **Constrained** turns off the crossing-letter
+filter and the ranking, nothing else.
 
 Other word-level tools:
 
@@ -462,9 +474,20 @@ Saving uses copy semantics:
 
 - `POST /api/puzzles/{workingName}/copy`
 
-with `{new_name}`
+with `{new_name, comment}`. The `comment` is the "What changed?" note and is
+**required**: the backend rejects a missing or blank one with a 400, because
+every save writes a full content snapshot into `puzzle_state_history` and the
+comment is what tells those snapshots apart.
 
-`Save` writes to the current user-facing name. `Save as` prompts for a new name and can confirm overwrite. For a never-saved puzzle, the first successful save also deletes the original internal `__new__...` record.
+`Save` writes to the current user-facing name, prompting for the comment alone.
+`Save as` prompts for the new name and the comment together in one dialog, and
+can confirm overwrite. For a never-saved puzzle, the first successful save also
+deletes the original internal `__new__...` record.
+
+`Save` first compares `_hash(puzzleData.puzzle)` against
+`AppState.puzzleSavedHash`. When nothing has changed it returns immediately,
+with no prompt and no API call at all, so an unchanged puzzle never adds a
+history row.
 
 ### Rename
 

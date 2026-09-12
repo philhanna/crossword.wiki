@@ -36,9 +36,13 @@ If nothing has changed since your last save, **Save** does nothing at all. You
 are not asked for a comment and no copy is written. This keeps the history
 free of entries that record no change.
 
-### You are not saving as often as you think
+### Save before you close the browser
 
-Every edit you make is already written to your working copy immediately, so
-**Save** is not what protects your work from being lost. It is what promotes
-the working copy to the named puzzle and adds a version to the history. See
+Every edit you make is already written to your working copy immediately, so you
+will not lose anything while you keep working. That working copy is not a
+backup, though. If the browser tab closes while the puzzle is open, reopening it
+gives you the last version you **Saved**, and anything after that save is gone.
+
+**Save** is what promotes the working copy to the named puzzle and adds a
+version to the history. See
 [[understanding working copies | userguide-understanding-working-copies]].

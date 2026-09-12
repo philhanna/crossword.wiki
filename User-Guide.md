@@ -8,7 +8,7 @@ _**Crossword Composer**_ lets you build a crossword puzzle from scratch in a bro
 * Import - bring in an existing puzzle from an Across Lite text or `.puz` file, an ipuz file, an xword `.xd` file, or Crossword Compiler XML.
 * Keep track - the dashboard shows every puzzle you own, grouped by how far along it is, and keeps a full history of everything you save.
 
-All edits are written to a working copy so you do not lose in-progress changes mid-session. The **Save** command promotes the working copy to your named puzzle.
+All edits are written to a working copy, so the saved puzzle is never overwritten until you say so. The **Save** command promotes the working copy to your named puzzle.
 
 ---
 

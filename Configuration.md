@@ -1,17 +1,25 @@
 # Configuration
 
-The application is configured via `config.yaml` in this location:
+The application is configured via `config.yaml`, in a per-user location:
 
-- Linux/macOS: `~/.config/crossword/config.yaml`
+- Linux: `~/.config/crossword/config.yaml`
+- macOS: `~/Library/Application Support/crossword/config.yaml`
 - Windows: `%APPDATA%\crossword\config.yaml`
 
 A sample configuration file is provided at `samples/config.yaml` — copy it to get started:
 
-Linux/macOS:
+Linux:
 
 ```bash
 mkdir -p ~/.config/crossword
 cp samples/config.yaml ~/.config/crossword/config.yaml
+```
+
+macOS:
+
+```bash
+mkdir -p ~/Library/Application\ Support/crossword
+cp samples/config.yaml ~/Library/Application\ Support/crossword/config.yaml
 ```
 
 Windows PowerShell:
@@ -79,11 +87,23 @@ are easy to get wrong:
   Dictionary API instead.
 
 All of these can also be edited from the running application through the
-**Settings** gear in the top bar, which reads and writes this same file.
-Most changes need a server restart before they take effect: `host`, `port`,
-`log_level`, `dbfile`, `xdfile`, `word_file`, `theme_color` and
-`definition_provider`. The settings panel tells you when a restart is needed.
-Only `message_line_timeout_ms` and the three author fields apply immediately.
+**Settings** gear in the top bar, which reads and writes this same file. A key
+you clear in the panel is removed from the file rather than written as a blank,
+so it goes back to its built-in default.
+
+The panel tells you when a restart is needed. Every key needs one except
+`message_line_timeout_ms`, because each is read once while the server starts:
+`host`, `port`, `log_level`, `dbfile`, `xdfile`, `word_file`, `theme_color`,
+`definition_provider` and the three author fields.
+
+The author fields are the ones that surprise people. They look like
+presentation data that ought to apply straight away, but they are read into the
+export adapters at startup, so exported files carry the old value until you
+restart.
+
+`message_line_timeout_ms` is the exception. It is read by the browser when the
+page loads, so reload the tab to pick up a new value. The server does not need
+restarting.
 
 ### Bundled sample data
 

@@ -17,7 +17,7 @@ Crossword Composer lets you build a crossword puzzle from scratch in a browser:
 4. **Export** - download the finished puzzle as an Across Lite `.txt` or `.puz`, ipuz, xword xd, Crossword Compiler XML, NYT submission PDF, solver PDF, or solution PDF.
 5. **Keep track** - the dashboard collects every puzzle you own, grouped by how far along it is, from first draft through submission to publication.
 
-All edits are stored in a working copy so you do not lose in-progress changes mid-session. The **Save** command promotes that working copy to your named puzzle, and keeps a full copy of it in the puzzle's history so you can go back to it later.
+All edits are stored in a working copy, so the saved puzzle is never overwritten until you say so. The **Save** command promotes that working copy to your named puzzle, and keeps a full copy of it in the puzzle's history so you can go back to it later.
 
 ---
 
@@ -33,7 +33,7 @@ All edits are stored in a working copy so you do not lose in-progress changes mi
 ### For developers
 
 - [[Developer-Guide]] - architecture, local setup, running tests, tools
-- [[API-Reference]] - every REST endpoint, request/response shapes
+- [[API-Reference]] - generated table of every REST endpoint: method, path, and a link to its handler
 - [[Frontend-Internals]] - `AppState`, SVG rendering, view flow, keyboard handling
 - [[Contact-Points]] - how each frontend action maps to API calls
 - [[Database-Schema]] - table layout, working-copy pattern, indexes

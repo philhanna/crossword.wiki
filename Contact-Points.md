@@ -9,6 +9,13 @@ There is no authentication layer; the app is effectively single-user.
 
 ## Bootstrap
 
+Before any script runs, the browser fetches the two stylesheets named in the
+`<head>` of `index.html`. The second is not a file on disk:
+
+- `GET /static/css/theme.css` returns a `:root` block of custom properties
+  derived from the configured `theme_color`, or an empty response when no theme
+  color is set
+
 On `DOMContentLoaded`, the frontend:
 
 1. calls `GET /api/config` with raw `fetch()` to read UI config such as `message_line_timeout_ms`
@@ -207,9 +214,16 @@ This does not fetch separate word data anymore; it reuses the current `selectedW
 The pattern comes from the live answer field, with blanks mapped to `.`.
 
 - constrained suggestions: `GET /api/puzzles/{wn}/words/{seq}/{dir}/suggestions?pattern=...`
-- unconstrained suggestions: `GET /api/words/suggestions?pattern=...`
+- unconstrained suggestions: `GET /api/words/suggestions?pattern=...&puzzle={wn}&seq={seq}&direction={dir}`
 
 Constrained results may include scores and are shown with score bars.
+
+The unconstrained call still passes the puzzle, sequence and direction whenever
+a word is selected. The server uses that context to scope the search to the
+slot's length and to drop candidates that repeat, or nearly repeat, a complete
+answer already in the grid. So unchecking **Constrained** drops the
+crossing-letter filter and the ranking, not the length limit and not the
+duplicate rule.
 
 ### Constraints popup
 
@@ -313,3 +327,32 @@ deletes the puzzle currently open and returns to the dashboard.
 The filenames above are fallbacks. `_downloadExport()` prefers the name in the
 response's `Content-Disposition` header when the server sends one.
 
+---
+
+## Settings
+
+The **Settings** gear in the app bar opens a persistent panel rather than a
+modal dialog. It reads and writes the user's `config.yaml` on the server.
+
+Opening the panel -> `do_settings()`:
+
+- `GET /api/settings` returns every user-editable key as a string, with `''`
+  for any key the config file does not set
+
+The keys are `host`, `port`, `dbfile`, `xdfile`, `word_file`, `log_level`,
+`message_line_timeout_ms`, `theme_color`, `author_name`, `author_address`,
+`author_email` and `definition_provider`.
+
+Saving -> `do_settings_save()`:
+
+- `PUT /api/settings` with a flat object of those same keys, read straight from
+  the form controls
+- the response is `{restart_required}`
+
+A key submitted with an empty value is removed from the config file rather than
+written as a blank. `restart_required` comes back true when any key other than
+`message_line_timeout_ms` actually changed, since every other key is read once
+while the server starts. The frontend then shows a sticky notice asking the
+user to restart.
+
+See [[Configuration]] for what each key means.

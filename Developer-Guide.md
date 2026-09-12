@@ -75,7 +75,7 @@ SQLite instance created by `init_schema()`, so they never touch your real
 
 | Script | Description |
 |---|---|
-| `tools/dev/gen_endpoints_doc.py` | Regenerate `docs/dev/endpoints.md` from live route registrations |
+| `tools/dev/gen_endpoints_doc.py` | Regenerate `docs/dev/endpoints.md`, and this wiki's [[API-Reference]] copy, from live route registrations |
 | `tools/dev/import_grid.py` | Bulk-import `.xd` puzzle files as blank grids (reads paths from stdin) |
 | `tools/dev/impgrid.py` | Import a puzzle from an old `grids.db` into the main database |
 | `tools/dev/migrate_puzzle_state.py` | One-off migration: rebuild the database with lifecycle state as columns on `puzzles` |
@@ -86,18 +86,36 @@ SQLite instance created by `init_schema()`, so they never touch your real
 Each migration reads the existing database read-only and writes a brand-new
 file, so the original is never modified in place.
 
-`API-Reference` is generated, not hand-written. After adding or removing a
-route, run:
+`API-Reference` is generated, not hand-written. Regenerate it with:
 
 ```bash
 python tools/dev/gen_endpoints_doc.py
 ```
 
-and copy the regenerated `docs/dev/endpoints.md` into the wiki page.
+That writes two files from the same route table:
+
+| File | Written for |
+|---|---|
+| `docs/dev/endpoints.md` | reading in the repository; handler links are relative to `docs/dev/` |
+| `docs/dev/endpoints-wiki.md` | the wiki; handler links are absolute GitHub URLs |
+
+The wiki file needs no editing. Copy it over the page and commit:
+
+```bash
+cp ../crossword/docs/dev/endpoints-wiki.md API-Reference.md
+```
+
+Beyond the link style, the wiki file adds one note explaining that the rest of
+`/static` is served by a `StaticFiles` mount rather than a route, which is why
+no such route appears in the table. Hand-edit neither file.
+
+Regenerate after any change that moves a handler within its module, not only
+after adding or removing a route. Every link carries a line number, so handlers
+that merely shift down the file leave the page pointing at the wrong function.
 
 ## See also
 
-- [[API-Reference]] - every REST endpoint, request/response shapes
+- [[API-Reference]] - generated table of every REST endpoint: method, path, and a link to its handler
 - [[Frontend-Internals]] - `AppState`, SVG rendering, view flow, keyboard handling
 - [[Contact-Points]] - how each frontend action maps to API calls
 - [[Database-Schema]] - table layout, working-copy pattern, indexes
