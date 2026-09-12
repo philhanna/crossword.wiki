@@ -19,7 +19,7 @@ gained **Close** in both modes plus **Clear** and **Delete** in Puzzle mode.
 
 | File | Also wrong because |
 |------|--------------------|
-| `NewPuzzle.png` | theme-lengths label reworded to "palindromic integers with any delimiter" |
+| (All done)) | |
 
 ## Still accurate
 
