@@ -19,7 +19,6 @@ gained **Close** in both modes plus **Clear** and **Delete** in Puzzle mode.
 
 | File | Also wrong because |
 |------|--------------------|
-| `ConstraintsPopup.png` | stale chrome behind the popup |
 | `ClueDefinitions.png` | stale chrome behind the popup |
 | `PuzzleList.png` | no sort radios, no state filter, no pagination |
 | `NewPuzzle.png` | theme-lengths label reworded to "palindromic integers with any delimiter" |
