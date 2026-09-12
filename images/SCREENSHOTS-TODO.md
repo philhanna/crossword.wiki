@@ -13,7 +13,7 @@ gained **Close** in both modes plus **Clear** and **Delete** in Puzzle mode.
 
 | File | What it should show |
 |------|---------------------|
-| `StatsWords.png` | The Stats sidebar with the **Words** sub-tab selected, showing filled answers grouped by length |
+|  | All done |
 
 ## Existing captures that are out of date
 
