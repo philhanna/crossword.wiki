@@ -12,7 +12,7 @@ All edits are written to a working copy, so the saved puzzle is never overwritte
 
 ## Puzzle Guidelines (from the New York Times)
 
-- [PuzzleGuidelines](Puzzle-Guidelines)
+- [Puzzle guidelines](Puzzle-Guidelines)
 ---
 
 
