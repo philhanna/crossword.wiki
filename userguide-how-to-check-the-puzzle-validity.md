@@ -21,6 +21,8 @@ across entries and down entries in separate columns. This is a property of the
 grid alone, so it is the same whether the puzzle is empty or full. Use it to
 judge the shape of a grid.
 
+![stats slots tab](images/StatsSlots.png)
+
 **Words** lists the answers you have actually *filled in*, grouped by length
 and sorted alphabetically. Only complete answers of three letters or more
 appear, so the list grows as you fill the puzzle. Click any word to jump
