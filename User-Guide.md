@@ -10,6 +10,9 @@ _**Crossword Composer**_ lets you build a crossword puzzle from scratch in a bro
 
 All edits are written to a working copy, so the saved puzzle is never overwritten until you say so. The **Save** command promotes the working copy to your named puzzle.
 
+## Puzzle Guidelines (from the New York Times)
+
+- [PuzzleGuidelines](Puzzle-Guidelines)
 ---
 
 
