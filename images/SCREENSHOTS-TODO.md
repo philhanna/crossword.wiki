@@ -19,7 +19,6 @@ gained **Close** in both modes plus **Clear** and **Delete** in Puzzle mode.
 
 | File | Also wrong because |
 |------|--------------------|
-| `GridEditor.png` | used on two pages |
 | `PuzzleEditor.png` | used on two pages |
 | `GridStats.png` | no Slots/Words sub-tabs |
 | `PuzzleValidity.png` | no Slots/Words sub-tabs |
