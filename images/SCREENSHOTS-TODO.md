@@ -19,7 +19,6 @@ gained **Close** in both modes plus **Clear** and **Delete** in Puzzle mode.
 
 | File | Also wrong because |
 |------|--------------------|
-| `Constraints.png` | word panel has no Lock row |
 | `EnterClues.png` | word panel has no Lock row |
 | `ConstraintsPopup.png` | stale chrome behind the popup |
 | `ClueDefinitions.png` | stale chrome behind the popup |
