@@ -13,11 +13,6 @@ gained **Close** in both modes plus **Clear** and **Delete** in Puzzle mode.
 
 | File | What it should show |
 |------|---------------------|
-| `Dashboard.png` | The whole dashboard: four summary cards across the top, the tabbed puzzle table below. Use an account with puzzles spread across several states so all four cards have content |
-| `ChangeState.png` | The change-state dialog, opened from a row's State dropdown, with the new state set to **submitted** so the Publisher and Date fields are visible |
-| `History.png` | The "Show history" popup for a puzzle with several saves, so the Changed / State / Details / Comment columns and at least one **Restore** button are all visible |
-| `LockWord.png` | The word editor panel with **Lock word** ticked: greyed-out Answer field, padlock in the field, disabled Suggest and Constraints. Ideally with the pale-yellow locked cells visible in the grid alongside |
-| `SaveComment.png` | The "What changed?" prompt from **Puzzle > Save**, with a realistic comment typed in |
 | `StatsWords.png` | The Stats sidebar with the **Words** sub-tab selected, showing filled answers grouped by length |
 
 ## Existing captures that are out of date
