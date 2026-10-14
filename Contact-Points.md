@@ -1,7 +1,13 @@
 # Frontend-Server Contact Points
 
-All JSON API interactions go through `apiFetch(method, path, body?)` in `frontend/static/js/ui.js`.
-It JSON-encodes request bodies, calls `fetch()`, and parses the JSON response body.
+> **Out of date in places.** This page describes the frontend before it was
+> reorganised into ES modules in October 2026. For the current
+> file layout, how clicks reach the code, and who owns which state, see
+> [docs/dev/frontend.md](https://github.com/philhanna/crossword/blob/main/docs/dev/frontend.md).
+
+All JSON API interactions go through `apiFetch(method, path, body?)` in `frontend/static/js/core/api.js`.
+It JSON-encodes request bodies, calls `fetch()`, and parses the JSON response body. When the
+server answers with an error status it throws an `ApiError` carrying the server's `{"error": ...}` message.
 Export downloads use raw `fetch()` because they return blobs rather than JSON.
 There is no authentication layer; the app is effectively single-user.
 

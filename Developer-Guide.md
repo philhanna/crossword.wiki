@@ -4,7 +4,7 @@
 
 | Layer | What it is |
 |---|---|
-| **Frontend** | Plain-JS single-page app (`index.html` plus `state.js`, `ui.js`, `svg.js`, `word-editor.js`, `dashboard.js`, `puzzle-editor.js`, `settings.js`) |
+| **Frontend** | Plain-JS single-page app: `index.html` plus ES modules under `frontend/static/js/` started by `main.js` (see [docs/dev/frontend.md](https://github.com/philhanna/crossword/blob/main/docs/dev/frontend.md)) |
 | **HTTP server** | FastAPI app served by uvicorn; self-documenting at `/docs` |
 | **Use cases** | `PuzzleUseCases`, `WordUseCases`, `ExportUseCases`, `ImportUseCases`, `DefinitionUseCases` - pure Python |
 | **Ports** | `persistence`, `word_list`, `export`, `import`, `definition`, `grid_generator` - `abc.ABC` interfaces |

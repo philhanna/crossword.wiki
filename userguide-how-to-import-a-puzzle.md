@@ -15,5 +15,5 @@ click OK. The imported puzzle opens in the editor immediately.
 Importing always creates a **new** puzzle. It never overwrites the one you
 have open.
 
-Most of the Import menu is available only from the dashboard, so close the
-puzzle you are working on before importing.
+The Import menu is available only from the dashboard, so close the puzzle
+you are working on before importing.

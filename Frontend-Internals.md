@@ -1,5 +1,10 @@
 # Frontend
 
+> **Out of date in places.** This page describes the frontend before it was
+> reorganised into ES modules in October 2026. For the current
+> file layout, how clicks reach the code, and who owns which state, see
+> [docs/dev/frontend.md](https://github.com/philhanna/crossword/blob/main/docs/dev/frontend.md).
+
 The frontend is a plain-JavaScript single-page application. There is no framework and no build step. The browser loads a single HTML page plus a small set of global-script files that cooperate through shared state on `AppState`.
 
 ## Files
