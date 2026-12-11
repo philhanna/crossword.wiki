@@ -6,6 +6,11 @@ With **Constrained** checked (the default), results are filtered to words whose 
 
 ![constraints](images/Constraints.png)
 
+If your word list has scores (see [Configuration](Configuration)), each word
+also shows its score in green at the right of the row, and the list is sorted
+by that score first, with crossing fitness breaking ties. Words with no score
+show nothing and are sorted as if they scored 50.
+
 Uncheck **Constrained** to search by pattern alone, ignoring the crossing
 letters. Results come back unranked. This is a wider search, not a search of
 the whole dictionary: it is still limited to words the length of the slot you

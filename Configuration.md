@@ -57,6 +57,11 @@ xdfile: samples/sample_grids.db
 # word_file: fully qualified path to the ASCII word list file
 word_file: samples/words.txt
 
+# min_word_score: lowest score a scored word in the word list may have and
+#                 still be used (default: 0, which uses every word). Words
+#                 without a score are always used.
+#min_word_score: 60
+
 # log_level: one of CRITICAL, ERROR, WARNING, INFO, DEBUG, NOTSET
 log_level: INFO
 
@@ -93,7 +98,7 @@ so it goes back to its built-in default.
 
 The panel tells you when a restart is needed. Every key needs one except
 `message_line_timeout_ms`, because each is read once while the server starts:
-`host`, `port`, `log_level`, `dbfile`, `xdfile`, `word_file`, `theme_color`,
+`host`, `port`, `log_level`, `dbfile`, `xdfile`, `word_file`, `min_word_score`, `theme_color`,
 `definition_provider` and the three author fields.
 
 The author fields are the ones that surprise people. They look like
@@ -113,3 +118,24 @@ can run without any external files:
 - `samples/crossword.db` — empty SQLite database for your grids and puzzles
 - `samples/sample_grids.db` — collection of real-world grid layouts for `xdfile`
 - `samples/words.txt` — ASCII word list used by the word-suggestion engine
+
+### Word list format
+
+The word list is a text file with one word per line. Each line is read like this:
+
+1. Everything from the first `#` onward is ignored, so a line can end with a
+   comment, and a line that starts with `#` is skipped.
+2. The word is the first run of letters, in upper or lower case. A line with no
+   letters is skipped.
+3. The score is the first number after the word, whole or decimal. Anything may
+   separate the two (`OCEAN;85`, `ocean 72.5`, `Ocean<tab>90`). A word with no
+   number after it is unscored.
+
+A word that appears more than once keeps its highest score.
+
+`min_word_score` leaves out scored words whose score is below it, and the
+suggestion list and Autofill prefer words with higher scores. Unscored words are
+never left out, so the setting does nothing for a list without scores (the
+server logs a warning). Scores from different lists don't mean the same thing,
+so choose the value for the list you use. The bundled `samples/words.txt` has
+no scores.
