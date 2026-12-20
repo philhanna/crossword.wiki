@@ -373,4 +373,4 @@ changes, fix them there.
 
 Some things are easier to check by eye, such as how dialogs look and both
 color themes. A checklist for those is in
-[refactor_frontend.md](https://github.com/philhanna/crossword/blob/main/docs/refactor_frontend.md#manual-checks).
+[refactor_frontend.md](https://github.com/philhanna/crossword/blob/main/docs/dev/refactor_frontend.md#manual-checks).
