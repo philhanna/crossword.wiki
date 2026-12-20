@@ -1,6 +1,6 @@
 ## How to clear a puzzle
 
-**Clear**, at the right-hand end of the action bar in Puzzle mode, empties the
+**Puzzle > Clear…**, available in Puzzle mode, empties the
 fill and starts over. The grid itself — the black squares and the numbering —
 is untouched. Only the answers and clues go.
 
@@ -18,12 +18,12 @@ was.
 
 ### Clear and Delete are different
 
-**Delete** is on the menu, not the action bar, and does something much more
+Both are on the **Puzzle** menu, but **Delete** does something much more
 drastic.
 
 | Control | What it does |
 |---------|--------------|
-| **Clear** button | Empties the answers and clues, keeps the puzzle and the grid |
+| **Puzzle > Clear…** | Empties the answers and clues, keeps the puzzle and the grid |
 | **Puzzle > Delete…** | Deletes the whole puzzle and returns you to the dashboard |
 
 See [[how to delete a puzzle | userguide-how-to-delete-a-puzzle]].

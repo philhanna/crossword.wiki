@@ -313,7 +313,7 @@ Puzzle-mode undo/redo uses:
 
 ### Clearing the fill
 
-**Clear** in the Puzzle-mode action bar -> `do_puzzle_clear()`:
+**Puzzle > Clear** -> `do_puzzle_clear()`:
 
 - counts locked words and warns how many words will actually be cleared
 - on confirmation, `POST /api/puzzles/{wn}/clear`

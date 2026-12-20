@@ -12,7 +12,7 @@ closes the editor and returns you to the dashboard.
 A new puzzle that has never been saved has nothing to delete yet; close it
 instead. Delete is unavailable while the word editor is open.
 
-Take care not to confuse it with **Clear**, in the Puzzle-mode action bar,
+Take care not to confuse it with **Clear**, on the same menu,
 which only empties the fill. See [[how to clear a puzzle | userguide-how-to-clear-a-puzzle]].
 
 ### Deleting is permanent
