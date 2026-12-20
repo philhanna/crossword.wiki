@@ -6,6 +6,9 @@ Click the **edit** link next to any clue in the clue list, or select a word in t
 
 Type the clue in the **Clue** field. Click **Apply** to save it. The clue list on the right updates immediately.
 
+A clue is kept only for a complete answer. If an answer's letters change, for
+example because you filled a crossing word, its clue is cleared.
+
 If you are stuck for an idea, you can use an AI chatbot, like ChatGPT.  Give it a prompt like the following:
 
 > Given a word or phrase, suggest 4-6 NYT-style crossword clues. Label each by approach

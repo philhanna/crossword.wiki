@@ -40,8 +40,8 @@ renumbers the entries and can change which slots exist at all. There is no
 sensible way to honour a locked answer through that, so the application asks
 you to make the decision explicitly by unlocking first.
 
-### Locking and duplicate answers
+### Other things that use locks
 
-A locked word is exempt from the no-duplicate-answers rule when it is
-unlocked and re-saved, on the grounds that you locked it deliberately. See
-[[how to use the word editor | userguide-how-to-use-the-word-editor]].
+- [[Autofill | userguide-using-autofill]] works around locked words.
+- [[Permute | userguide-swapping-words]] swaps two locked words.
+- Locked words are treated as your theme words.

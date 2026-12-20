@@ -9,7 +9,7 @@ In particular, you are able to:
 
 **Toggle cells** — click any white cell to make it black; click a black cell to make it white. Sequence numbers update automatically.
 
-**Rotate** — click **Rotate** in the action bar to rotate the entire black-cell pattern 90° clockwise. Useful for exploring symmetric variations.
+**Rotate** — click **Rotate** in the action bar to rotate the entire black-cell pattern 90° counterclockwise. Useful for exploring symmetric variations.
 
 **Generate** — click **Generate** to fill in a random legal symmetric pattern.
 

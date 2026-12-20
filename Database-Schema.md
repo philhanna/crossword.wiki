@@ -1,10 +1,12 @@
 # Database Schema
 
-Puzzles that you create are stored in a SQLite database with two tables:
-`puzzles` holds the current version of every puzzle, and
-`puzzle_state_history` holds one row for every lifecycle change and every save.
+Puzzles that you create are stored in a SQLite database with four tables:
+`puzzles` holds the current version of every puzzle,
+`puzzle_state_history` holds one row for every lifecycle change and every save,
+and `puzzle_attachments` and `puzzle_attachment_versions` hold
+[[attached files | userguide-attaching-files]].
 
-Both tables are created on demand by `SQLitePersistenceAdapter`, so an empty
+The tables are created on demand by `SQLitePersistenceAdapter`, so an empty
 database file is enough to get started.
 
 ## puzzles
@@ -84,6 +86,35 @@ Because `content` is captured each time, any earlier save can be restored into
 a fresh working copy from the history popup on the dashboard.
 
 `ON DELETE CASCADE` means deleting a puzzle discards its history with it.
+
+## puzzle_attachments and puzzle_attachment_versions
+
+```sql
+CREATE TABLE IF NOT EXISTS puzzle_attachments (
+    id          INTEGER PRIMARY KEY,
+    puzzle_id   INTEGER NOT NULL REFERENCES puzzles(id) ON DELETE CASCADE,
+    name        TEXT NOT NULL,
+    path        TEXT NOT NULL,
+    UNIQUE (puzzle_id, name)
+);
+
+CREATE TABLE IF NOT EXISTS puzzle_attachment_versions (
+    id              INTEGER PRIMARY KEY,
+    attachment_id   INTEGER NOT NULL
+                        REFERENCES puzzle_attachments(id) ON DELETE CASCADE,
+    content         BLOB NOT NULL,
+    sha256          TEXT NOT NULL,
+    size            INTEGER NOT NULL,
+    stored_at       TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_attachment_versions
+    ON puzzle_attachment_versions(attachment_id, id DESC);
+```
+
+- `path` is where the file is checked out to on the server's disk.
+- `content` is a zip archive holding the one file. `sha256` and `size` describe
+  the file before zipping.
 
 ## Database location
 

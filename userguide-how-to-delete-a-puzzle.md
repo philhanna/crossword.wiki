@@ -20,4 +20,6 @@ empties the fill. See [[how to clear a puzzle | userguide-how-to-clear-a-puzzle]
 
 Deleting a puzzle also discards its
 [[save history | userguide-save-history-and-restore]], so the earlier versions
-go with it. There is no undo.
+go with it, as do its
+[[attached files | userguide-attaching-files]] and their stored versions,
+including checked-in files that exist nowhere else. There is no undo.

@@ -78,6 +78,8 @@ With a word selected, type directly:
 | Tab / Shift+Tab | Jump to the next or previous word |
 | Escape | Commit pending changes and deselect |
 
+**Shift+click** puts a [[circle | userguide-circled-squares]] in a square.
+
 Locked words are skipped by direct typing as well; unlock the word first if
 you want to change it.
 

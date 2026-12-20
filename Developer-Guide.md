@@ -6,12 +6,12 @@
 |---|---|
 | **Frontend** | Plain-JS single-page app: `index.html` plus ES modules under `frontend/static/js/` started by `main.js` (see [docs/dev/frontend.md](https://github.com/philhanna/crossword/blob/main/docs/dev/frontend.md)) |
 | **HTTP server** | FastAPI app served by uvicorn; self-documenting at `/docs` |
-| **Use cases** | `PuzzleUseCases`, `WordUseCases`, `ExportUseCases`, `ImportUseCases`, `DefinitionUseCases` - pure Python |
-| **Ports** | `persistence`, `word_list`, `export`, `import`, `definition`, `grid_generator` - `abc.ABC` interfaces |
-| **Adapters** | SQLite persistence, flat-file word list, random grid generator, settings, one export adapter per format, one import adapter per format, two definition providers |
-| **Domain** | `Grid`, `Puzzle`, `Word` - no framework dependencies |
+| **Use cases** | `PuzzleUseCases`, `WordUseCases`, `ExportUseCases`, `ImportUseCases`, `CompareUseCases`, `DefinitionUseCases`, `AutofillUseCases`, `AttachmentUseCases` - pure Python |
+| **Ports** | `persistence`, `word_list`, `export`, `import`, `definition`, `grid_generator`, `file` - `abc.ABC` interfaces |
+| **Adapters** | SQLite persistence, flat-file word list, local files, random and `.xd` grid generators, settings, one export adapter per format, one import adapter per format, two definition providers |
+| **Domain** | `Grid`, `Puzzle`, `Word` and supporting models - no framework dependencies |
 | **Persistence** | SQLite only, through `SQLitePersistenceAdapter`; the database file comes from `dbfile` in `config.yaml` |
-| **Word list** | Flat ASCII word file plus an SQLite dictionary database; queried for suggestions and definitions |
+| **Word list** | Flat ASCII word file, queried for suggestions and autofill; definitions come from an online dictionary |
 
 The backend follows a **Hexagonal (Ports & Adapters)** design. Domain objects
 never touch the database directly; adapters implement the persistence ports.
@@ -69,6 +69,10 @@ SQLite instance created by `init_schema()`, so they never touch your real
 | Script | Description |
 |---|---|
 | `tools/user/clear_work_files.py` | Remove leftover working-copy (`__wc__`) and new-puzzle (`__new__`) rows from the database |
+| `tools/user/compare_puzzles.py` | Compare two puzzles, saved versions or import files |
+| `tools/user/get_theme_words.py` | Print a puzzle's theme (locked) words and clues |
+| `tools/user/search_puzzles.py` | Search every puzzle's words and clues with a regular expression |
+| `tools/user/xd_to_solution_pdf.py` | Make a solution PDF from an `.xd` file |
 | `tools/user/grid_generator.py` | Generate a random valid grid and print it to stdout |
 
 ### Developer tools
@@ -116,6 +120,6 @@ that merely shift down the file leave the page pointing at the wrong function.
 ## See also
 
 - [[API-Reference]] - generated table of every REST endpoint: method, path, and a link to its handler
-- [[Frontend-Internals]] - `AppState`, SVG rendering, view flow, keyboard handling
+- [[Frontend-Internals]] - modules, click handling, state ownership, how to add features
 - [[Contact-Points]] - how each frontend action maps to API calls
 - [[Database-Schema]] - table layout, working-copy pattern, indexes
