@@ -155,6 +155,10 @@ a full content snapshot in `puzzle_state_history` on each one.
 4. confirms
 5. `DELETE /api/puzzles/{name}`
 
+With a puzzle open, **Puzzle > Delete** skips the chooser:
+`do_puzzle_delete()` calls `do_puzzle_delete_current()`, which confirms,
+deletes the open puzzle and returns to the dashboard.
+
 ### Importing
 
 Each import flow uses a hidden file input, proposes a puzzle name from the filename, POSTs the parsed content, then opens the imported puzzle.
@@ -314,9 +318,6 @@ Puzzle-mode undo/redo uses:
 - counts locked words and warns how many words will actually be cleared
 - on confirmation, `POST /api/puzzles/{wn}/clear`
 - locked words keep their answers; everything else is emptied
-
-**Delete** in the Puzzle-mode action bar -> `do_puzzle_delete_current()`
-deletes the puzzle currently open and returns to the dashboard.
 
 ---
 

@@ -18,10 +18,12 @@ was.
 
 ### Clear and Delete are different
 
-They sit next to each other in the action bar, so it is worth being clear
-about which is which.
+**Delete** is on the menu, not the action bar, and does something much more
+drastic.
 
-| Button | What it does |
-|--------|--------------|
-| **Clear** | Empties the answers and clues, keeps the puzzle and the grid |
-| **Delete** | Deletes the whole puzzle and returns you to the dashboard |
+| Control | What it does |
+|---------|--------------|
+| **Clear** button | Empties the answers and clues, keeps the puzzle and the grid |
+| **Puzzle > Delete…** | Deletes the whole puzzle and returns you to the dashboard |
+
+See [[how to delete a puzzle | userguide-how-to-delete-a-puzzle]].
