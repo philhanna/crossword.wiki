@@ -75,6 +75,10 @@ message_line_timeout_ms: 2000
 #                      One of wiktionary (default) or dictionaryapi
 definition_provider: wiktionary
 
+# wikipedia_summary: whether the Definitions popup also shows a Wikipedia
+#                    summary. One of on (default) or off
+wikipedia_summary: "on"
+
 # NYTimes submission: author info printed on the grid page
 #author_name: Your Name
 #author_address: "123 Main St, City, ST 12345"
@@ -90,6 +94,8 @@ are easy to get wrong:
 - `definition_provider` chooses the source used by the **Definitions** button in
   the word editor. `wiktionary` is the default; `dictionaryapi` uses the
   Dictionary API instead.
+- `wikipedia_summary` adds a short Wikipedia summary and link under those
+  definitions. It is `on` by default and works with either provider.
 
 All of these can also be edited from the running application through the
 **Settings** gear in the top bar, which reads and writes this same file. A key
@@ -99,7 +105,7 @@ so it goes back to its built-in default.
 The panel tells you when a restart is needed. Every key needs one except
 `message_line_timeout_ms`, because each is read once while the server starts:
 `host`, `port`, `log_level`, `dbfile`, `xdfile`, `word_file`, `min_word_score`, `theme_color`,
-`definition_provider` and the three author fields.
+`definition_provider`, `wikipedia_summary` and the three author fields.
 
 The author fields are the ones that surprise people. They look like
 presentation data that ought to apply straight away, but they are read into the

@@ -227,6 +227,9 @@ duplicate rule.
 `doWordDefinitions()`:
 
 - `GET /api/words/{word}/definitions`
+- the response is `{word, entries, summary, definitions_failed}`. `summary` is
+  `{title, text, url}` from Wikipedia, or null. `definitions_failed` is true when
+  the dictionary lookup failed but there is a summary to show
 
 ---
 
@@ -369,9 +372,10 @@ Opening the panel -> `do_settings()`:
 - `GET /api/settings` returns every user-editable key as a string, with `''`
   for any key the config file does not set
 
-The keys are `host`, `port`, `dbfile`, `xdfile`, `word_file`, `log_level`,
-`message_line_timeout_ms`, `theme_color`, `author_name`, `author_address`,
-`author_email` and `definition_provider`.
+The keys are `host`, `port`, `dbfile`, `xdfile`, `word_file`, `min_word_score`,
+`log_level`, `message_line_timeout_ms`, `theme_color`, `author_name`, `author_address`,
+`author_email`,
+`definition_provider` and `wikipedia_summary`.
 
 Saving -> `do_settings_save()`:
 
