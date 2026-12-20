@@ -20,7 +20,7 @@ Everything is wired together in `crossword/wiring/`.
 Routes are listed in
 [docs/dev/endpoints.md](https://github.com/philhanna/crossword/blob/main/docs/dev/endpoints.md)
 and the use-case methods behind them in
-[docs/dev/usecases.md](https://github.com/philhanna/crossword/blob/main/docs/dev/usecases.md).
+[docs/use_cases/usecases.md](https://github.com/philhanna/crossword/blob/main/docs/use_cases/usecases.md).
 
 ## Local setup
 
