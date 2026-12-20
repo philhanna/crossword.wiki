@@ -34,7 +34,7 @@ Each suggested word is scored by looking at every crossing word and counting
 how many dictionary words would still fit it if that letter were placed at the
 intersection. The score is the sum of those counts, so a higher score means the
 word leaves more options open for the crossing entries. The code is in
-[`get_ranked_suggestions()`](https://github.com/philhanna/crossword/blob/main/crossword/use_cases/word_use_cases.py).
+[`get_ranked_suggestions()`](https://github.com/philhanna/crossword/blob/main/crossword/usecases/word_use_cases.py).
 
 So if a 2-letter suggestion is `ER`, and:
 - at position 1 the crossing word could take `E` in 10 matching dictionary words
