@@ -31,6 +31,8 @@ All edits are written to a working copy, so the saved puzzle is never overwritte
 - [How to design a grid](userguide-how-to-design-a-grid)
 - [How to use the word editor](userguide-how-to-use-the-word-editor)
 - [Using suggestions](userguide-using-suggestions)
+- [Looking up constraints](userguide-lookup-constraints)
+- [Looking up definitions](userguide-lookup-defintions)
 - [Using fill order](userguide-using-fill-order)
 - [Locking words](userguide-locking-words)
 - [Using autofill](userguide-using-autofill)
