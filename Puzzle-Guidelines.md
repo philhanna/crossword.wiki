@@ -37,8 +37,6 @@ Here’s a structured breakdown:
 
 ## 2. Theme (especially Mon–Thu, Sunday)
 
-![Image](https://crosswordr.com/b4ffb8524b283da1de33.png)
-
 ![Image](https://images.wordmint.com/p/Unit_6_Transformations__Symmetry_658448.png)
 
 ![Image](https://tendency-prod.nyc3.cdn.digitaloceanspaces.com/up09p59hhucso1op9jw8crc28bc5)
