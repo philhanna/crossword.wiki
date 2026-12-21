@@ -16,7 +16,7 @@ Autofill only adds letters:
 ### Whole puzzle
 
 Every incomplete word is filled at once. It either succeeds completely or
-leaves the puzzle as it was and says why. It gives up after about ten seconds.
+leaves the puzzle as it was and says why. It gives up after about fifteen seconds.
 Each try uses a different random order, so trying again after a failure often
 works. If it keeps failing, clear a few words around the spot it names.
 
